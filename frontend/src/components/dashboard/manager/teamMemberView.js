@@ -1,4 +1,5 @@
 import { formatRelativeTime } from "../../../utils/formatRelativeTime.js";
+import { sumLastDays, sumDailyQueries, sumPreviousDays } from "../../../utils/usageTotals.js";
 
 // Turns a real team member (user record + usage, from useManagerTeam) into the
 // display shape that ManagerTeamRoster and UserViewModal already expect.
@@ -19,39 +20,10 @@ const joinedFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-/**
- * Total queries over the most recent `days` days.
- * @param {number[]} dailyQueries  Oldest first; the last value is today
- * @param {number} days
- */
-export function sumLastDays(dailyQueries, days) {
-  return dailyQueries.slice(-days).reduce((total, count) => total + count, 0);
-}
-
-/**
- * The whole department's queries per day: every member's daily count added up.
- * Same order as the inputs (oldest first, the last value is today).
- * @param {{dailyQueries: number[]}[]} members
- * @returns {number[]}
- */
-export function sumDailyQueries(members) {
-  const days = members[0]?.dailyQueries.length ?? 0;
-  return Array.from({ length: days }, (_, day) =>
-    members.reduce((total, member) => total + (member.dailyQueries[day] ?? 0), 0),
-  );
-}
-
-/**
- * Total queries in the `days` days BEFORE the most recent `days` days: the
- * "previous period" that growth is measured against.
- * @param {number[]} dailyQueries  Oldest first; the last value is today
- * @param {number} days
- */
-export function sumPreviousDays(dailyQueries, days) {
-  return dailyQueries
-    .slice(-2 * days, -days)
-    .reduce((total, count) => total + count, 0);
-}
+// The usage totals moved to utils/usageTotals.js because the admin dashboard needs
+// them too. They are re-exported here so the manager components keep importing
+// them from this file unchanged.
+export { sumLastDays, sumDailyQueries, sumPreviousDays };
 
 // Four weekly totals, oldest first (the last one is the current week), for the
 // "Personal Query Velocity" bars in the modal.

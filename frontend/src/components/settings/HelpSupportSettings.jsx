@@ -10,7 +10,6 @@ const GUIDES = [
 ];
 const ADMINS = [
   ["Raza", "Workspace Creator • Primary Admin", "raza@northstar.studio"],
-  ["Elena Rostova", "IT & Security Lead", "elena.r@northstar.studio"],
 ];
 
 export default function HelpSupportSettings({ toast }) {
