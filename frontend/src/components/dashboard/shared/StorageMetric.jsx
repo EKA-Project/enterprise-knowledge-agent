@@ -1,6 +1,19 @@
 import { useState } from "react";
+import { formatFileSize } from "../../../utils/formatFileSize.js";
 
-function StorageMetric() {
+// Ring label: a tiny share must not round to a misleading "0%", so below 10%
+// one decimal is kept ("0.1%") and below 0.1% it reads "<0.1%".
+function formatPercentage(value) {
+  if (value === 0) return "0%";
+  if (value < 0.1) return "<0.1%";
+  if (value < 10) return `${value.toFixed(1)}%`;
+  return `${Math.round(value)}%`;
+}
+
+// Props are raw bytes from storageService.getStorageSummary(). Everything shown
+// here (percentage, free space, labels) is calculated from them.
+// Both are null while the request is loading or after it failed.
+function StorageMetric({ usedBytes = null, quotaBytes = null }) {
   // ─────────────────────────────────────────────
   // State
   // ─────────────────────────────────────────────
@@ -11,11 +24,20 @@ function StorageMetric() {
   // Storage data
   // ─────────────────────────────────────────────
 
-  const usedPercentage = 28;
+  const hasData =
+    Number.isFinite(usedBytes) && Number.isFinite(quotaBytes) && quotaBytes > 0;
+
+  // Never above 100%, even if the files outgrow the quota.
+  const usedPercentage = hasData
+    ? Math.min((usedBytes / quotaBytes) * 100, 100)
+    : 0;
   const freePercentage = 100 - usedPercentage;
 
-  const usedStorage = "14.2 GB";
-  const freeStorage = "35.8 GB";
+  const percentageLabel = hasData ? formatPercentage(usedPercentage) : "—";
+  const usedStorage = hasData ? formatFileSize(usedBytes) : "—";
+  const freeStorage = hasData
+    ? formatFileSize(Math.max(quotaBytes - usedBytes, 0))
+    : "—";
 
   // ─────────────────────────────────────────────
   // Ring calculations
@@ -77,7 +99,7 @@ function StorageMetric() {
         {/* Center label */}
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-xs font-semibold text-(--text-primary)">
-            28%
+            {percentageLabel}
           </span>
 
           <span className="text-[6px] font-semibold uppercase tracking-[0.12em] text-(--text-muted)">

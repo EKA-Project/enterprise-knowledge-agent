@@ -10,6 +10,8 @@ import AdminGrowthTrends from "./AdminGrowthTrends.jsx";
 
 import pageMetadata from "../../../config/pageMetadata.js";
 import adminMetrics from "./adminDashboardData.js";
+import useApi from "../../../hooks/useApi.js";
+import { getStorageSummary } from "../../../services/storageService.js";
 import { BrainCircuit } from "lucide-react";
 function AdminOverview() {
   // ─────────────────────────────────────────────
@@ -17,6 +19,10 @@ function AdminOverview() {
   // ─────────────────────────────────────────────
 
   const hero = pageMetadata.dashboard.admin;
+
+  // Storage numbers (admin only), the same service the Storage page uses.
+  // Step 3 moves this into the dashboard hook.
+  const { data: storage } = useApi(() => getStorageSummary());
 
   // ─────────────────────────────────────────────
   // Render
@@ -58,7 +64,10 @@ function AdminOverview() {
                 icon={metric.icon}
                 iconColor={metric.iconColor}
               >
-                <StorageMetric />
+                <StorageMetric
+                  usedBytes={storage?.usedBytes ?? null}
+                  quotaBytes={storage?.quotaBytes ?? null}
+                />
               </MetricCard>
             );
           }
