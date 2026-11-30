@@ -3,12 +3,6 @@ import { Link } from "react-router-dom";
 import DocumentGrowthChart from "../../charts/DocumentGrowthChart.jsx";
 import ActiveUsersChart from "../../charts/ActiveUsersChart.jsx";
 import QuestionsAnsweredChart from "../../charts/QuestionsAnsweredChart.jsx";
-import {
-  documentGrowthData,
-  activeUsersData,
-  questionsData,
-  questionsDefaultMetric,
-} from "./adminDashboardData.js";
 
 /*
  * ============================================================
@@ -33,7 +27,7 @@ const chartCards = [
     subtitle: "Weekly active members across organization",
   },
   {
-    eyebrow: "QUESTIONS ANSWERED",
+    eyebrow: "QUESTIONS ASKED",
   },
 ];
 
@@ -48,7 +42,9 @@ const chartCards = [
  * 2. Active Users
  * 3. Questions Answered
  */
-function AdminGrowthTrends() {
+// trends: the three charts' data from buildAdminTrends, or null while it loads.
+// failed: true when the dashboard request failed (AdminOverview shows the retry banner).
+function AdminGrowthTrends({ trends = null, failed = false }) {
   /*
    * Stores the document currently being hovered
    * in the Document Growth chart.
@@ -60,6 +56,9 @@ function AdminGrowthTrends() {
    * in the Active Users chart.
    */
   const [hoveredUserWeek, setHoveredUserWeek] = useState(null);
+
+  // Shown in place of a chart while its numbers load or when the request failed
+  const unavailableText = failed ? "Unavailable right now." : "Loading…";
 
   return (
     <section className="mt-8">
@@ -165,10 +164,16 @@ function AdminGrowthTrends() {
                 ================================================== */}
             {index === 0 && (
               <div className="mt-4">
-                <DocumentGrowthChart
-                  data={documentGrowthData}
-                  onHover={setHoveredDocument}
-                />
+                {trends ? (
+                  <DocumentGrowthChart
+                    data={trends.documentGrowth}
+                    onHover={setHoveredDocument}
+                  />
+                ) : (
+                  <p className="text-[12px] text-(--text-muted)">
+                    {unavailableText}
+                  </p>
+                )}
               </div>
             )}
 
@@ -188,11 +193,16 @@ function AdminGrowthTrends() {
                 ================================================== */}
             {index === 1 && (
               <div className="mt-4">
-                {/* Stacked user activity chart */}
-                <ActiveUsersChart
-                  data={activeUsersData}
-                  onHover={setHoveredUserWeek}
-                />
+                {trends ? (
+                  <ActiveUsersChart
+                    data={trends.activeUsers}
+                    onHover={setHoveredUserWeek}
+                  />
+                ) : (
+                  <p className="text-[12px] text-(--text-muted)">
+                    {unavailableText}
+                  </p>
+                )}
               </div>
             )}
 
@@ -208,10 +218,17 @@ function AdminGrowthTrends() {
                 ================================================== */}
             {index === 2 && (
               <div className="-mt-4">
-                <QuestionsAnsweredChart
-                  data={questionsData}
-                  defaultMetric={questionsDefaultMetric}
-                />
+                {trends ? (
+                  <QuestionsAnsweredChart
+                    data={trends.questions.data}
+                    defaultMetric={trends.questions.defaultMetric}
+                    range={trends.questions.range}
+                  />
+                ) : (
+                  <p className="mt-8 text-[12px] text-(--text-muted)">
+                    {unavailableText}
+                  </p>
+                )}
               </div>
             )}
           </article>

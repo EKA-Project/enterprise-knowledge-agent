@@ -12,6 +12,7 @@ import pageMetadata from "../../../config/pageMetadata.js";
 import useAdminDashboard from "../../../hooks/useAdminDashboard.js";
 import { formatGreeting, formatHeroDate } from "../../../utils/greeting.js";
 import { buildAdminMetrics, STORAGE_LABEL } from "./adminMetrics.js";
+import { buildAdminTrends } from "./adminTrends.js";
 import { BrainCircuit } from "lucide-react";
 function AdminOverview() {
   // ─────────────────────────────────────────────
@@ -24,6 +25,7 @@ function AdminOverview() {
   // loads or after it failed, data is null and the cards show "—".
   const { data, error, reload } = useAdminDashboard();
   const metrics = buildAdminMetrics(data);
+  const trends = data ? buildAdminTrends(data) : null;
 
   // ─────────────────────────────────────────────
   // Render
@@ -158,7 +160,7 @@ function AdminOverview() {
           Growth trends
       ───────────────────────────────────────── */}
 
-      <AdminGrowthTrends />
+      <AdminGrowthTrends trends={trends} failed={Boolean(error)} />
     </div>
   );
 }

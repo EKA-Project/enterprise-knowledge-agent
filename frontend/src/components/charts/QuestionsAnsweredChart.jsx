@@ -8,7 +8,7 @@ import { useState } from "react";
  * Displays question-answer activity over time.
  *
  * Features:
- * - Overall answer rate + total query count
+ * - Share of members active + total query count
  * - Status badge
  * - 4-tier green bars (each bar has a `tier` from 1 to 4)
  * - Hover: active bar turns dark pine with a glow,
@@ -32,43 +32,33 @@ const TIER_COLORS = {
 
 const ACTIVE_BAR_COLOR = "#163830";
 
-const questionsData = [
-  { label: "Nov 01", value: 34, answerRate: 74, queries: 142, tier: 1 },
-  { label: "Nov 03", value: 52, answerRate: 78, queries: 186, tier: 3 },
-  { label: "Nov 05", value: 42, answerRate: 80, queries: 210, tier: 1 },
-  { label: "Nov 07", value: 48, answerRate: 77, queries: 174, tier: 2 },
-  { label: "Nov 09", value: 45, answerRate: 79, queries: 198, tier: 2 },
-  { label: "Nov 11", value: 57, answerRate: 82, queries: 224, tier: 3 },
-  { label: "Nov 13", value: 54, answerRate: 80, queries: 205, tier: 2 },
-  { label: "Nov 15", value: 66, answerRate: 83, queries: 241, tier: 4 },
-  { label: "Nov 17", value: 55, answerRate: 78, queries: 217, tier: 2 },
-  { label: "Nov 19", value: 61, answerRate: 76, queries: 232, tier: 4 },
-  { label: "Nov 21", value: 65, answerRate: 65, queries: 342, tier: 3 },
-  { label: "Nov 24", value: 73, answerRate: 81, queries: 258, tier: 4 },
-];
-
-/**
- * Default card metric shown when nothing is hovered.
+/*
+ * Props (built by dashboard/admin/adminTrends.js, nothing is typed here):
+ *   data           [{ label, queries, activeShare, tier }], one item per bar.
+ *                  label is a date range ("Nov 28–30"), queries the questions
+ *                  asked in it, activeShare the % of members who asked at least
+ *                  one question in it, tier 1 to 4 picks the bar colour.
+ *   defaultMetric  { activeShare, queries, change } shown when nothing is
+ *                  hovered. queries is already formatted ("4,820"); change is
+ *                  the % vs the previous 30 days, or null if it cannot be
+ *                  calculated.
+ *   range          { start, end } the date labels under the chart.
  */
-const defaultMetric = {
-  answerRate: 81,
-  queries: "4,820",
-};
 
-function QuestionsAnsweredChart({ data = [], defaultMetric }) {
+function QuestionsAnsweredChart({ data = [], defaultMetric, range }) {
   // Index of the bar currently hovered (null = none).
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   /*
    * Largest bar value, so every bar scales proportionally.
    */
-  const maxValue = Math.max(...data.map((item) => item.value), 1);
+  const maxValue = Math.max(...data.map((item) => item.queries), 1);
 
   const hoveredItem = hoveredIndex !== null ? data[hoveredIndex] : null;
 
-  const displayedAnswerRate = hoveredItem
-    ? hoveredItem.answerRate
-    : defaultMetric.answerRate;
+  const displayedActiveShare = hoveredItem
+    ? hoveredItem.activeShare
+    : defaultMetric.activeShare;
 
   const displayedQueryText = hoveredItem
     ? `${hoveredItem.label}: ${hoveredItem.queries} queries`
@@ -83,12 +73,12 @@ function QuestionsAnsweredChart({ data = [], defaultMetric }) {
         <div className="flex items-baseline gap-2">
           {/* Answer percentage */}
           <span className="mt-4 font-serif  text-[50px] font-bold leading-none text-[#14352b]">
-            {displayedAnswerRate}
+            {displayedActiveShare}
           </span>
 
           {/* Percent symbol */}
           <span className="font-serif text-[14px] font-medium text-[#3f6d57]">
-            %
+            % active
           </span>
 
           {/* Query info: muted when idle, dark + bold on hover */}
@@ -103,10 +93,16 @@ function QuestionsAnsweredChart({ data = [], defaultMetric }) {
           </span>
         </div>
 
-        {/* Status badge */}
-        <span className="rounded-full bg-[#d6eae0] px-4 py-1.5 text-[11px] font-semibold text-[#254a39]">
-          on track
-        </span>
+        {/* Questions vs the previous 30 days (hidden when it cannot be calculated) */}
+        {typeof defaultMetric.change === "number" && (
+          <span
+            title="Questions asked, compared with the previous 30 days"
+            className="rounded-full bg-[#d6eae0] px-4 py-1.5 text-[11px] font-semibold text-[#254a39]"
+          >
+            {defaultMetric.change >= 0 ? "+" : ""}
+            {defaultMetric.change}% vs prior
+          </span>
+        )}
       </div>
 
       {/* ======================================================
@@ -115,7 +111,7 @@ function QuestionsAnsweredChart({ data = [], defaultMetric }) {
       <div className="mt-3">
         <div className="flex h-[120px] items-end gap-[10px] border-b-[1.2px] border-[#b8d7c7] px-2">
           {data.map((item, index) => {
-            const height = (item.value / maxValue) * 65;
+            const height = (item.queries / maxValue) * 65;
 
             const isHovered = index === hoveredIndex;
             const isDimmed = hoveredIndex !== null && !isHovered;
@@ -132,7 +128,7 @@ function QuestionsAnsweredChart({ data = [], defaultMetric }) {
                     className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold text-[#163830]"
                     style={{ bottom: `calc(${height}% + 7px)` }}
                   >
-                    {item.answerRate}
+                    {item.activeShare}
                   </span>
                 )}
 
@@ -160,11 +156,11 @@ function QuestionsAnsweredChart({ data = [], defaultMetric }) {
             ====================================================== */}
         <div className="mt-3 flex items-center justify-between">
           <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#527363]">
-            NOV 01
+            {range.start}
           </span>
 
           <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#527363]">
-            NOV 24
+            {range.end}
           </span>
         </div>
       </div>

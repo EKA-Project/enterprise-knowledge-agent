@@ -2,7 +2,7 @@ import { getRecentActivity } from "../services/activityService.js";
 import { getDocuments } from "../services/documentService.js";
 import { getStorageSummary } from "../services/storageService.js";
 import { getOrganizationUsage } from "../services/usageService.js";
-import { getCurrentUser } from "../services/userService.js";
+import { getCurrentUser, getUsers } from "../services/userService.js";
 import useApi from "./useApi.js";
 
 // The mock holds a few dozen documents. A real backend would answer "how many
@@ -19,17 +19,20 @@ const ACTIVITY_LIMIT = 3;
 //   usage           one row per active user (the admin included)
 //   storage         { usedBytes, quotaBytes }
 //   activity        the newest uploads, opens and citations (no person named)
+//   users           active users, so usage rows can be split by role
 // Nothing is stored on the page: when the backend arrives, only the services
 // change. The four calls do not depend on each other, so they run in parallel.
 export default function useAdminDashboard() {
   return useApi(async () => {
-    const [user, readyDocuments, usage, storage, activity] = await Promise.all([
-      getCurrentUser(),
-      getDocuments({ status: "ready", limit: DOCUMENT_LIMIT }),
-      getOrganizationUsage(),
-      getStorageSummary(),
-      getRecentActivity({ limit: ACTIVITY_LIMIT }),
-    ]);
-    return { user, readyDocuments, usage, storage, activity };
+    const [user, readyDocuments, usage, storage, activity, users] =
+      await Promise.all([
+        getCurrentUser(),
+        getDocuments({ status: "ready", limit: DOCUMENT_LIMIT }),
+        getOrganizationUsage(),
+        getStorageSummary(),
+        getRecentActivity({ limit: ACTIVITY_LIMIT }),
+        getUsers({ status: "active" }),
+      ]);
+    return { user, readyDocuments, usage, storage, activity, users };
   });
 }
