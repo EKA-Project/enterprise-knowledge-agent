@@ -1,4 +1,5 @@
 import { getRecentActivity } from "../services/activityService.js";
+import { getDepartments } from "../services/departmentService.js";
 import { getDocuments } from "../services/documentService.js";
 import { getStorageSummary } from "../services/storageService.js";
 import { getOrganizationUsage } from "../services/usageService.js";
@@ -14,7 +15,8 @@ const ACTIVITY_LIMIT = 3;
 
 // Everything the admin overview cards need. Returns
 // { data: { user, readyDocuments, usage, storage }, loading, error, reload }:
-//   user            the signed-in admin (from GET /me)
+//   users           active users, so usage rows can be split by role and department
+//   departments     all departments (names for the busiest-department card)
 //   readyDocuments  { total, items } of documents with status "ready"
 //   usage           one row per active user (the admin included)
 //   storage         { usedBytes, quotaBytes }
@@ -24,7 +26,7 @@ const ACTIVITY_LIMIT = 3;
 // change. The four calls do not depend on each other, so they run in parallel.
 export default function useAdminDashboard() {
   return useApi(async () => {
-    const [user, readyDocuments, usage, storage, activity, users] =
+    const [user, readyDocuments, usage, storage, activity, users, departments] =
       await Promise.all([
         getCurrentUser(),
         getDocuments({ status: "ready", limit: DOCUMENT_LIMIT }),
@@ -32,7 +34,17 @@ export default function useAdminDashboard() {
         getStorageSummary(),
         getRecentActivity({ limit: ACTIVITY_LIMIT }),
         getUsers({ status: "active" }),
+        getDepartments(),
       ]);
+    return {
+      user,
+      readyDocuments,
+      usage,
+      storage,
+      activity,
+      users,
+      departments,
+    };
     return { user, readyDocuments, usage, storage, activity, users };
   });
 }

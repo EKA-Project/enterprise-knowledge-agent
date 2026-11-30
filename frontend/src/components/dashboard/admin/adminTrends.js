@@ -1,4 +1,4 @@
-import { sumDailyQueries, sumLastDays, sumPreviousDays } from "../../../utils/usageTotals.js";
+import { sumDailyQueries, sumLastDays } from "../../../utils/usageTotals.js";
 
 // Turns the raw data from useAdminDashboard into the three growth charts.
 // Every value is calculated here from stored data, never stored.
@@ -17,6 +17,11 @@ const monthFormat = new Intl.DateTimeFormat("en-US", { month: "short", timeZone:
 const dayFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit" });
 
 const total = (values) => values.reduce((sum, value) => sum + value, 0);
+
+// Total of the days in [start, end). A start before the first day counts as the
+// first day, so a short list never wraps around from the end.
+const windowTotal = (values, start, end) =>
+  total(values.slice(Math.max(start, 0), Math.max(end, 0)));
 
 // The calendar date of the day at `index` in a list of `totalDays` days that ends today.
 function dateOfDay(index, totalDays, now) {
@@ -68,49 +73,90 @@ function buildActiveUsers(usage, roleByUserId) {
     const counts = { employee: 0, manager: 0, admin: 0 };
     for (const row of usage) {
       const role = roleByUserId.get(row.userId);
-      if (role in counts && total(row.dailyQueries.slice(start, end)) > 0) counts[role] += 1;
+      if (role in counts && windowTotal(row.dailyQueries, start, end) > 0) counts[role] += 1;
     }
     return { label: week === WEEKS_SHOWN - 1 ? "Current" : `Wk ${week + 1}`, ...counts };
   });
 }
 
-// The last 30 days of questions asked, in bars of 3 days.
-function buildQuestions(usage, now) {
+// Questions asked per department in the days [start, end). The admin has no
+// department, so the admin's questions are not part of the shares.
+function questionsByDepartment(usage, departmentByUserId, start, end) {
+  const totals = new Map();
+  for (const row of usage) {
+    const departmentId = departmentByUserId.get(row.userId);
+    if (!departmentId) continue;
+    totals.set(departmentId, (totals.get(departmentId) ?? 0) + windowTotal(row.dailyQueries, start, end));
+  }
+  return totals;
+}
+
+// The department with the most questions (ties: the lower id, so it never flickers).
+// null when nobody asked anything.
+function busiestDepartment(totals) {
+  let best = null;
+  for (const [departmentId, count] of totals) {
+    if (best === null || count > best.count || (count === best.count && departmentId < best.departmentId)) {
+      best = { departmentId, count };
+    }
+  }
+  return best && best.count > 0 ? best.departmentId : null;
+}
+
+// A department's share of all department questions, in whole %. null when nobody asked.
+function shareOf(totals, departmentId) {
+  const all = total([...totals.values()]);
+  return all === 0 ? null : Math.round(((totals.get(departmentId) ?? 0) / all) * 100);
+}
+
+// The busiest department in the days [start, end), its share, and how that share
+// moved in points compared with the window of the same length right before it.
+// The change compares the SAME department, so "+2 pts" means it gained 2 points.
+function demandWindow(usage, departmentByUserId, departmentNames, start, end) {
+  const totals = questionsByDepartment(usage, departmentByUserId, start, end);
+  const departmentId = busiestDepartment(totals);
+  if (!departmentId) return { share: null, departmentName: null, change: null };
+
+  const share = shareOf(totals, departmentId);
+  const previous = questionsByDepartment(usage, departmentByUserId, start - (end - start), start);
+  const previousShare = shareOf(previous, departmentId);
+  return {
+    share,
+    departmentName: departmentNames.get(departmentId) ?? "—",
+    change: previousShare === null ? null : share - previousShare,
+  };
+}
+
+// The last 30 days of questions asked, in bars of 3 days. The big number is the
+// busiest department's share of those questions.
+function buildQuestions(usage, departmentByUserId, departmentNames, now) {
   const daily = sumDailyQueries(usage); // the whole organization, per day
   const days = daily.length;
-  const members = usage.length;
   const firstDay = days - PERIOD_DAYS;
 
-  // % of members who asked at least one question between two day positions
-  const activeShare = (start, end) =>
-    members === 0
-      ? 0
-      : Math.round(
-          (usage.filter((row) => total(row.dailyQueries.slice(start, end)) > 0).length / members) * 100,
-        );
+  const demand = (start, end) =>
+    demandWindow(usage, departmentByUserId, departmentNames, start, end);
 
   const bars = Array.from({ length: QUESTION_BARS }, (_, bar) => {
     const start = firstDay + bar * DAYS_PER_BAR;
     const end = start + DAYS_PER_BAR;
     return {
       label: rangeLabel(dateOfDay(start, days, now), dateOfDay(end - 1, days, now)),
-      queries: total(daily.slice(start, end)),
-      activeShare: activeShare(start, end),
+      queries: windowTotal(daily, start, end),
+      ...demand(start, end),
+      comparison: `vs previous ${DAYS_PER_BAR} days`,
     };
   });
   const peak = Math.max(...bars.map((bar) => bar.queries), 1);
 
-  const current = sumLastDays(daily, PERIOD_DAYS);
-  const previous = sumPreviousDays(daily, PERIOD_DAYS);
-
   return {
     data: bars.map((bar) => ({ ...bar, tier: tierFor(bar.queries / peak) })),
-    // Shown in the chart header when no bar is hovered. Same numbers as the
-    // "Questions asked" card (30 days, % vs the previous 30 days).
+    // Shown in the chart header when no bar is hovered. The queries are the same
+    // number as the "Questions asked" card (30 days).
     defaultMetric: {
-      activeShare: activeShare(firstDay, days),
-      queries: current.toLocaleString(),
-      change: previous === 0 ? null : Math.round(((current - previous) / previous) * 100),
+      queries: sumLastDays(daily, PERIOD_DAYS).toLocaleString(),
+      ...demand(firstDay, days),
+      comparison: `vs previous ${PERIOD_DAYS} days`,
     },
     range: {
       start: dayFormat.format(dateOfDay(firstDay, days, now)).toUpperCase(),
@@ -122,14 +168,18 @@ function buildQuestions(usage, now) {
 /**
  * @param {{readyDocuments: {items: import('../../../types').Document[]},
  *          usage: import('../../../types/usage.js').DepartmentMemberUsage[],
- *          users: import('../../../types').User[]}} data  from useAdminDashboard
+ *          users: import('../../../types').User[],
+ *          departments: import('../../../types').Department[]}} data  from useAdminDashboard
  * @param {number} [now]  Injectable clock, so results are predictable in checks
  */
-export function buildAdminTrends({ readyDocuments, usage, users }, now = Date.now()) {
+export function buildAdminTrends({ readyDocuments, usage, users, departments }, now = Date.now()) {
   const roleByUserId = new Map(users.map((user) => [user.id, user.role]));
+  const departmentByUserId = new Map(users.map((user) => [user.id, user.departmentId]));
+  const departmentNames = new Map(departments.map((department) => [department.id, department.name]));
+
   return {
     documentGrowth: buildDocumentGrowth(readyDocuments.items, now),
     activeUsers: buildActiveUsers(usage, roleByUserId),
-    questions: buildQuestions(usage, now),
+    questions: buildQuestions(usage, departmentByUserId, departmentNames, now),
   };
 }

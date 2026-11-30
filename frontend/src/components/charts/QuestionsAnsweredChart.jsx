@@ -2,21 +2,37 @@ import { useState } from "react";
 
 /**
  * ============================================================
- * QUESTIONS ANSWERED CHART
+ * QUESTIONS CHART
  * ============================================================
  *
- * Displays question-answer activity over time.
+ * Displays how many questions were asked over the last 30 days,
+ * and which department asked the most.
  *
  * Features:
- * - Share of members active + total query count
- * - Status badge
+ * - Big number: the busiest department's share of all department
+ *   questions, with its name and how that share moved in points
+ *   (the whole 30 days vs the 30 before; a hovered bar vs the 3
+ *   days before it)
  * - 4-tier green bars (each bar has a `tier` from 1 to 4)
  * - Hover: active bar turns dark pine with a glow,
  *   all other bars dim to 45% opacity
  * - Leaving the chart resets everything
  *
- * The data is kept separate from the visual structure so it
- * can later be replaced with backend/API data.
+ * Nothing is typed here: the data is built by
+ * dashboard/admin/adminTrends.js.
+ *
+ * Props:
+ *   data           [{ label, queries, share, departmentName, change,
+ *                    comparison, tier }], one per bar. label is a date range
+ *                  ("Nov 28–30"), queries the questions asked in it, share the
+ *                  busiest department's % of them (null when nobody asked),
+ *                  change that share's move in points vs the period before
+ *                  (null when there is nothing to compare with), comparison
+ *                  the text that says what it is compared with, tier 1 to 4
+ *                  the bar colour.
+ *   defaultMetric  { queries, share, departmentName, change, comparison } shown
+ *                  when nothing is hovered. queries is already formatted ("1,501").
+ *   range          { start, end } the date labels under the chart.
  */
 
 /*
@@ -32,18 +48,12 @@ const TIER_COLORS = {
 
 const ACTIVE_BAR_COLOR = "#163830";
 
-/*
- * Props (built by dashboard/admin/adminTrends.js, nothing is typed here):
- *   data           [{ label, queries, activeShare, tier }], one item per bar.
- *                  label is a date range ("Nov 28–30"), queries the questions
- *                  asked in it, activeShare the % of members who asked at least
- *                  one question in it, tier 1 to 4 picks the bar colour.
- *   defaultMetric  { activeShare, queries, change } shown when nothing is
- *                  hovered. queries is already formatted ("4,820"); change is
- *                  the % vs the previous 30 days, or null if it cannot be
- *                  calculated.
- *   range          { start, end } the date labels under the chart.
- */
+// "+2 pts vs previous 30 days", or a note when there is nothing to compare with.
+function formatChange(change, comparison) {
+  if (typeof change !== "number") return "no earlier data";
+  if (change === 0) return `no change ${comparison}`;
+  return `${change > 0 ? "+" : ""}${change} pts ${comparison}`;
+}
 
 function QuestionsAnsweredChart({ data = [], defaultMetric, range }) {
   // Index of the bar currently hovered (null = none).
@@ -56,11 +66,11 @@ function QuestionsAnsweredChart({ data = [], defaultMetric, range }) {
 
   const hoveredItem = hoveredIndex !== null ? data[hoveredIndex] : null;
 
-  const displayedActiveShare = hoveredItem
-    ? hoveredItem.activeShare
-    : defaultMetric.activeShare;
+  // What the header shows: the hovered bar, or the whole 30 days.
+  const shown = hoveredItem ?? defaultMetric;
+  const hasShare = typeof shown.share === "number";
 
-  const displayedQueryText = hoveredItem
+  const queryText = hoveredItem
     ? `${hoveredItem.label}: ${hoveredItem.queries} queries`
     : `${defaultMetric.queries} queries`;
 
@@ -68,41 +78,51 @@ function QuestionsAnsweredChart({ data = [], defaultMetric, range }) {
     <div onMouseLeave={() => setHoveredIndex(null)}>
       {/* ======================================================
           METRIC HEADER
+
+          The big number, and next to it three short lines that
+          never wrap. On a narrow card the lines drop under the
+          number instead of squeezing it.
           ====================================================== */}
-      <div className="mt-3 flex items-start justify-between">
-        <div className="flex items-baseline gap-2">
-          {/* Answer percentage */}
-          <span className="mt-4 font-serif  text-[50px] font-bold leading-none text-[#14352b]">
-            {displayedActiveShare}
+      <div className="mt-3 flex flex-wrap items-end gap-x-3 gap-y-1">
+        {/* Busiest department's share */}
+        <div
+          className="flex items-baseline gap-1"
+          title="Share of all department questions asked by the busiest department"
+        >
+          <span className="mt-4 font-serif text-[50px] font-bold leading-none text-[#14352b]">
+            {hasShare ? shown.share : "—"}
           </span>
 
-          {/* Percent symbol */}
-          <span className="font-serif text-[14px] font-medium text-[#3f6d57]">
-            % active
-          </span>
+          {hasShare && (
+            <span className="font-serif text-[14px] font-medium text-[#3f6d57]">
+              %
+            </span>
+          )}
+        </div>
 
-          {/* Query info: muted when idle, dark + bold on hover */}
-          <span
-            className={`ml-1 whitespace-nowrap font-mono text-[11px] transition-colors duration-200 ${
+        <div className="min-w-0 pb-1 font-mono text-[11px] leading-snug">
+          {/* Which department, and how its share moved */}
+          <p className="max-w-[210px] truncate font-semibold text-[#163830]">
+            {shown.departmentName
+              ? `from ${shown.departmentName}`
+              : "no questions in this period"}
+          </p>
+
+          <p className="whitespace-nowrap font-normal text-[#527363]">
+            {formatChange(shown.change, shown.comparison)}
+          </p>
+
+          {/* Queries (dark + bold on hover) */}
+          <p
+            className={`whitespace-nowrap transition-colors duration-200 ${
               hoveredItem
                 ? "font-bold text-[#163830]"
                 : "font-normal text-[#527363]"
             }`}
           >
-            ({displayedQueryText})
-          </span>
+            {queryText}
+          </p>
         </div>
-
-        {/* Questions vs the previous 30 days (hidden when it cannot be calculated) */}
-        {typeof defaultMetric.change === "number" && (
-          <span
-            title="Questions asked, compared with the previous 30 days"
-            className="rounded-full bg-[#d6eae0] px-4 py-1.5 text-[11px] font-semibold text-[#254a39]"
-          >
-            {defaultMetric.change >= 0 ? "+" : ""}
-            {defaultMetric.change}% vs prior
-          </span>
-        )}
       </div>
 
       {/* ======================================================
@@ -122,13 +142,13 @@ function QuestionsAnsweredChart({ data = [], defaultMetric, range }) {
                 className="relative flex h-full flex-1 cursor-pointer items-end justify-center"
                 onMouseEnter={() => setHoveredIndex(index)}
               >
-                {/* Floating value above the active bar */}
+                {/* Floating share above the active bar */}
                 {isHovered && (
                   <span
                     className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold text-[#163830]"
                     style={{ bottom: `calc(${height}% + 7px)` }}
                   >
-                    {item.activeShare}
+                    {typeof item.share === "number" ? `${item.share}%` : "—"}
                   </span>
                 )}
 
