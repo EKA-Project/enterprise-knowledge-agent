@@ -9,9 +9,9 @@ import PinnedDocumentsPanel from "../shared/PinnedDocumentsPanel.jsx";
 import AdminGrowthTrends from "./AdminGrowthTrends.jsx";
 
 import pageMetadata from "../../../config/pageMetadata.js";
-import adminMetrics from "./adminDashboardData.js";
-import useApi from "../../../hooks/useApi.js";
-import { getStorageSummary } from "../../../services/storageService.js";
+import useAdminDashboard from "../../../hooks/useAdminDashboard.js";
+import { formatGreeting, formatHeroDate } from "../../../utils/greeting.js";
+import { buildAdminMetrics, STORAGE_LABEL } from "./adminMetrics.js";
 import { BrainCircuit } from "lucide-react";
 function AdminOverview() {
   // ─────────────────────────────────────────────
@@ -20,9 +20,10 @@ function AdminOverview() {
 
   const hero = pageMetadata.dashboard.admin;
 
-  // Storage numbers (admin only), the same service the Storage page uses.
-  // Step 3 moves this into the dashboard hook.
-  const { data: storage } = useApi(() => getStorageSummary());
+  // One request for everything the cards need (see useAdminDashboard). While it
+  // loads or after it failed, data is null and the cards show "—".
+  const { data, error, reload } = useAdminDashboard();
+  const metrics = buildAdminMetrics(data);
 
   // ─────────────────────────────────────────────
   // Render
@@ -34,8 +35,8 @@ function AdminOverview() {
           Hero section
       ───────────────────────────────────────── */}
       <PageHero
-        eyebrow={hero.eyebrow}
-        title={hero.title}
+        eyebrow={formatHeroDate()}
+        title={data ? formatGreeting(data.user.name) : "Welcome back."}
         description={hero.description}
         status={
           <span className="flex items-center gap-2">
@@ -53,10 +54,25 @@ function AdminOverview() {
           Overview metrics
       ───────────────────────────────────────── */}
 
+      {error && (
+        <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-(--border-medium) bg-(--bg-surface) px-5 py-3 shadow-(--shadow-sm)">
+          <p className="text-[0.85rem] text-(--text-secondary)">
+            Could not load the dashboard numbers.
+          </p>
+          <button
+            type="button"
+            onClick={reload}
+            className="cursor-pointer text-[0.85rem] font-semibold text-(--primary) hover:underline"
+          >
+            Try again
+          </button>
+        </div>
+      )}
+
       <div className="mt-6 grid grid-cols-4 gap-5">
-        {adminMetrics.map((metric) => {
+        {metrics.map((metric) => {
           // Storage metric uses custom content.
-          if (metric.label === "STORAGE CAPACITY") {
+          if (metric.label === STORAGE_LABEL) {
             return (
               <MetricCard
                 key={metric.label}
@@ -65,8 +81,8 @@ function AdminOverview() {
                 iconColor={metric.iconColor}
               >
                 <StorageMetric
-                  usedBytes={storage?.usedBytes ?? null}
-                  quotaBytes={storage?.quotaBytes ?? null}
+                  usedBytes={data?.storage.usedBytes ?? null}
+                  quotaBytes={data?.storage.quotaBytes ?? null}
                 />
               </MetricCard>
             );
