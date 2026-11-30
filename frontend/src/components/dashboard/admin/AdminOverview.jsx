@@ -141,7 +141,10 @@ function AdminOverview() {
             </Link>
           </div>
 
-          <AdminKnowledgeActivity />
+          <AdminKnowledgeActivity
+            items={data?.activity ?? null}
+            failed={Boolean(error)}
+          />
         </div>
       </div>
 
