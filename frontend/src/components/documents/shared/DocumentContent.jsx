@@ -38,7 +38,9 @@ import DocumentList from './DocumentList.jsx';
 import DocumentPagination from './DocumentPagination.jsx';
 import DocumentEmptyState from './DocumentEmptyState.jsx';
 import DeleteModal from '../summary/DeleteModal.jsx';
-
+// Filter selects: same look as UserFilters (organization page)
+const selectClass =
+  'cursor-pointer rounded-xl border border-(--badge-border) bg-(--accent-chip) px-3 py-1.5 text-[12.5px] font-semibold text-(--text-primary) outline-none transition hover:border-(--primary) focus:border-(--primary) focus:shadow-[0_0_0_3px_var(--primary-glow)]';
 // Single place that knows the summary URL (matches the route in AppRoutes).
 const summaryPath = (doc) => `/documents/summary?id=${doc.id}`;
 
@@ -225,53 +227,37 @@ function DocumentsContent({ adminMode = false, variant = 'default' }) {
           />
         )}
 
-        <div className="relative shrink-0">
-          <select
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-            className="cursor-pointer appearance-none rounded-full border border-(--border-subtle) bg-(--bg-surface) py-1 pl-3 pr-10 text-sm font-semibold text-(--text-primary) outline-none"
-          >
+                <select
+          aria-label="Department"
+          value={category}
+          onChange={(event) => setCategory(event.target.value)}
+          className={selectClass}
+        >
+          <option value={ALL_CATEGORIES}>All Departments</option>
+          {/* EKA-EDIT: archived view, admin only */}
+          {activeRole === 'Admin' && <option value={ARCHIVED_FILTER}>Archived</option>}
+          <option value={SAVED_FILTER}>⭐ Saved Bookmarks</option>
+          <option value={PINNED_FILTER}>📌 Admin Pinned</option>
+          {documentCategories.map((cat) => (
+            <option key={cat.value} value={cat.value}>
+              {cat.label}
+            </option>
+          ))}
+        </select>
 
-            <option value={ALL_CATEGORIES}>All Departments</option>
-            {/* EKA-EDIT: archived view, admin only */}
-            {activeRole === 'Admin' && <option value={ARCHIVED_FILTER}>Archived</option>}
-            <option value={SAVED_FILTER}>⭐ Saved Bookmarks</option>
-
-            <option value={PINNED_FILTER}>📌 Admin Pinned</option>
-
-            {documentCategories.map((cat) => (
-              <option key={cat.value} value={cat.value}>
-                {cat.label}
-              </option>
-            ))}
-          </select>
-
-          <ChevronDown
-            size={14}
-            className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-(--text-muted)"
-          />
-        </div>
-
-        <div className="relative shrink-0">
-          <select
-            value={format}
-            onChange={(event) => setFormat(event.target.value)}
-            className="cursor-pointer appearance-none rounded-full border border-(--border-subtle) bg-(--bg-surface) py-1 pl-3 pr-10 text-sm font-semibold text-(--text-primary) outline-none"
-          >
-            <option value={ALL_FORMATS}>All Formats</option>
-
-            {documentFormats.map((fmt) => (
-              <option key={fmt.value} value={fmt.value}>
-                {fmt.label}
-              </option>
-            ))}
-          </select>
-
-          <ChevronDown
-            size={14}
-            className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-(--text-muted)"
-          />
-        </div>
+        <select
+          aria-label="Format"
+          value={format}
+          onChange={(event) => setFormat(event.target.value)}
+          className={selectClass}
+        >
+          <option value={ALL_FORMATS}>All Formats</option>
+          {documentFormats.map((fmt) => (
+            <option key={fmt.value} value={fmt.value}>
+              {fmt.label}
+            </option>
+          ))}
+        </select>
 
         {/* Grid / list toggle */}
         <div className="flex shrink-0 items-center gap-1 rounded-xl border border-(--border-subtle) p-0">
