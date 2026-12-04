@@ -80,3 +80,13 @@ export async function getOrganizationUsage() {
   }
   return clone(db.users.filter((u) => u.status === "active").map(toUsageRow));
 }
+
+// GET /me/usage  (any signed-in user; always their OWN row, never someone else's)
+// The page never passes a user id: the server decides who "me" is, like GET /me.
+/**
+ * @returns {Promise<import('../types/usage.js').DepartmentMemberUsage>}
+ */
+export async function getMyUsage() {
+  await delay();
+  return clone(toUsageRow(getMockCurrentUser()));
+}
