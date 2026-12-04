@@ -1,4 +1,7 @@
-import { canViewDepartmentUsage, canViewOrganizationUsage } from "../utils/usagePermissions.js";
+import {
+  canViewDepartmentUsage,
+  canViewOrganizationUsage,
+} from "../utils/usagePermissions.js";
 import { db } from "./mockDb.js";
 import { clone, delay, ServiceError } from "./mockHelpers.js";
 import { getMockCurrentUser } from "./mockSession.js";
@@ -19,12 +22,19 @@ export const USAGE_DAYS = 60;
  */
 function toUsageRow(user) {
   const row = db.memberUsage.find((r) => r.userId === user.id);
+  const dailySearches = row?.dailySearches ?? Array(USAGE_DAYS).fill(0);
   return {
     userId: user.id,
     dailyQueries: row?.dailyQueries ?? Array(USAGE_DAYS).fill(0),
-    searches: row?.searches ?? 0,
+    dailySearches,
+    dailyDocumentsOpened:
+      row?.dailyDocumentsOpened ?? Array(USAGE_DAYS).fill(0),
+    // Searches in the last 30 days: calculated from the daily series, never typed
+    searches: dailySearches.slice(-30).reduce((sum, count) => sum + count, 0),
     lastActiveAt: row?.lastActiveAt ?? null,
-    documentsUploaded: db.documents.filter((doc) => doc.uploadedById === user.id && !doc.archivedAt).length,
+    documentsUploaded: db.documents.filter(
+      (doc) => doc.uploadedById === user.id && !doc.archivedAt,
+    ).length,
   };
 }
 
@@ -41,10 +51,15 @@ export async function getDepartmentUsage(departmentId) {
     throw new ServiceError(404, "Department not found");
   }
   if (!canViewDepartmentUsage(getMockCurrentUser(), departmentId)) {
-    throw new ServiceError(403, "You are not allowed to view this department's usage");
+    throw new ServiceError(
+      403,
+      "You are not allowed to view this department's usage",
+    );
   }
 
-  const members = db.users.filter((u) => u.departmentId === departmentId && u.status === "active");
+  const members = db.users.filter(
+    (u) => u.departmentId === departmentId && u.status === "active",
+  );
 
   return clone(members.map(toUsageRow));
 }
@@ -58,7 +73,10 @@ export async function getDepartmentUsage(departmentId) {
 export async function getOrganizationUsage() {
   await delay();
   if (!canViewOrganizationUsage(getMockCurrentUser())) {
-    throw new ServiceError(403, "You are not allowed to view organization-wide usage");
+    throw new ServiceError(
+      403,
+      "You are not allowed to view organization-wide usage",
+    );
   }
   return clone(db.users.filter((u) => u.status === "active").map(toUsageRow));
 }
