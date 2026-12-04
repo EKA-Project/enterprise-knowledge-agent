@@ -21,9 +21,9 @@ const pageMetadata = {
     },
     employee: {
       eyebrow: "EMPLOYEE KNOWLEDGE HUB",
-      title: "Good morning, Alex.",
+      title: "Welcome back.",
       description:
-        "Here is your personal activity summary, quick answers, FAQs, and search confidence.",
+        "Here is your personal activity summary, quick answers and FAQs.",
       status: "Employee Workspace • Verified Sources",
     },
   },
