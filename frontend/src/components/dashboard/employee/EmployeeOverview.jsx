@@ -6,14 +6,16 @@ import MetricCard from "../shared/MetricCard.jsx";
 import pageMetadata from "../../../config/pageMetadata.js";
 
 import {
-  myEkaUsageData,
   myQueryTopicsData,
   semanticSearches,
 } from "./employeeDashboardData.js";
 import useEmployeeDashboard from "../../../hooks/useEmployeeDashboard.js";
 import { formatGreeting } from "../../../utils/greeting.js";
 import { buildEmployeeMetrics } from "./employeeMetrics.js";
-import { buildVelocityChartData } from "./employeeUsageView.js";
+import {
+  buildUsageChartData,
+  buildVelocityChartData,
+} from "./employeeUsageView.js";
 import LineAreaChart from "../../charts/LineAreaChart.jsx";
 import MyEkaUsageChart from "../../charts/MyEkaUsageChart.jsx";
 import RankedBarList from "../../charts/RankedBarList.jsx";
@@ -87,7 +89,9 @@ function EmployeeOverview() {
       ───────────────────────────────────────── */}
       <div className="mt-6">
         {data ? (
-          <LineAreaChart data={buildVelocityChartData(data.usage.dailyQueries)} />
+          <LineAreaChart
+            data={buildVelocityChartData(data.usage.dailyQueries)}
+          />
         ) : (
           // LineAreaChart cannot draw an empty list of values, so while the data
           // loads (or failed) this keeps the space. h-64 is an estimate of the
@@ -102,7 +106,16 @@ function EmployeeOverview() {
           Usage  Graph
       ───────────────────────────────────────── */}
       <div className="mt-6 grid grid-cols-[1.15fr_1fr] gap-6 max-[900px]:grid-cols-1">
-        <MyEkaUsageChart data={myEkaUsageData} />
+        {data ? (
+          <MyEkaUsageChart data={buildUsageChartData(data.usage)} />
+        ) : (
+          // Keeps the space while the data loads. h-72 is an estimate of the
+          // chart's height: adjust it if the page jumps when the data arrives.
+          <div
+            aria-hidden="true"
+            className="h-72 rounded-[18px] border border-(--border-subtle) bg-(--bg-surface) shadow-(--shadow-sm)"
+          />
+        )}
 
         <RankedBarList data={myQueryTopicsData} />
       </div>
