@@ -1,7 +1,29 @@
 import { useNavigate } from "react-router-dom";
 import { CircleHelp, ArrowRight } from "lucide-react";
 
-import { employeeFaqs } from "./employeeDashboardData.js";
+// STATIC for now: "popular questions" need chat analytics, which someone else
+// owns. Replace this list with a service call when chat is integrated.
+const EMPLOYEE_FAQS = [
+  {
+    id: "faq-wifi",
+    question: "What is the office Wi-Fi password and VPN certificate link?",
+    targetQuery:
+      "What is the branch office Wi-Fi password and VPN download URL?",
+    actionLabel: "Click to query EKA →",
+  },
+  {
+    id: "faq-okr",
+    question: "How do I submit quarterly OKRs and peer reviews in Lattice?",
+    targetQuery: "How do I submit quarterly OKRs and peer reviews in Lattice?",
+    actionLabel: "Click to query EKA →",
+  },
+  {
+    id: "faq-holidays",
+    question: "What are the official paid company holidays for 2026?",
+    targetQuery: "What are the official paid company holidays for 2026?",
+    actionLabel: "Click to query EKA →",
+  },
+];
 
 function EmployeeFaqCard() {
   const navigate = useNavigate();
@@ -36,7 +58,7 @@ function EmployeeFaqCard() {
 
       {/* FAQ shortcuts (fills the remaining height so cards match in a grid) */}
       <div className="flex flex-1 flex-col gap-3">
-        {employeeFaqs.map((faq) => (
+        {EMPLOYEE_FAQS.map((faq) => (
           <button
             key={faq.id}
             type="button"

@@ -1,6 +1,29 @@
 import { Link } from "react-router-dom";
 
-function SemanticSearchSuggestions({ data }) {
+// STATIC for now: recent searches need the semantic search feature, which
+// someone else owns. Replace this list with a service call when it is integrated.
+const SEMANTIC_SEARCHES = [
+  {
+    id: "semantic-1",
+    query: "Home office setup & desk stipend",
+    document: "Global Remote Work Policy 2026",
+    match: 98,
+  },
+  {
+    id: "semantic-2",
+    query: "Vacation carryover rules",
+    document: "Employee Leave & PTO Guidelines",
+    match: 96,
+  },
+  {
+    id: "semantic-3",
+    query: "Office Wi-Fi & VPN setup",
+    document: "IT Infrastructure Access Runbook",
+    match: 92,
+  },
+];
+
+function SemanticSearchSuggestions() {
   return (
     <section className="h-full rounded-[16px] border border-(--border-subtle) bg-(--bg-surface) p-[1.5rem_1.75rem] shadow-(--shadow-sm)">
       {/* Section Header */}
@@ -31,7 +54,7 @@ function SemanticSearchSuggestions({ data }) {
 
       {/* Semantic matches */}
       <div className="flex flex-col gap-3">
-        {data.map((item) => {
+        {SEMANTIC_SEARCHES.map((item) => {
           return (
             <Link
               key={item.id}
