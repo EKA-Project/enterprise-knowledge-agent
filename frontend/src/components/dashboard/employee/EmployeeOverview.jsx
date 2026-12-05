@@ -5,10 +5,8 @@ import PageHero from "../../common/PageHero.jsx";
 import MetricCard from "../shared/MetricCard.jsx";
 import pageMetadata from "../../../config/pageMetadata.js";
 
-import {
-  myQueryTopicsData,
-  semanticSearches,
-} from "./employeeDashboardData.js";
+import { semanticSearches } from "./employeeDashboardData.js";
+import { buildTopicsChartData } from "./employeeTopics.jsx";
 import useEmployeeDashboard from "../../../hooks/useEmployeeDashboard.js";
 import { formatGreeting } from "../../../utils/greeting.js";
 import { buildEmployeeMetrics } from "./employeeMetrics.js";
@@ -117,7 +115,14 @@ function EmployeeOverview() {
           />
         )}
 
-        <RankedBarList data={myQueryTopicsData} />
+        {data ? (
+          <RankedBarList data={buildTopicsChartData(data.topics)} />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="h-72 rounded-[18px] border border-(--border-subtle) bg-(--bg-surface) shadow-(--shadow-sm)"
+          />
+        )}
       </div>
       <div className="mt-6 grid grid-cols-2 gap-6 max-[900px]:grid-cols-1">
         <PinnedDocumentsPanel />

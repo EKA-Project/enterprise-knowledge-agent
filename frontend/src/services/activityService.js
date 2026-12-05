@@ -67,3 +67,46 @@ export async function getRecentActivity({ limit = 5 } = {}) {
     }),
   );
 }
+
+
+// GET /me/activity/cited-departments  (any signed-in user; their OWN citations only)
+// How many times EKA cited each department's documents in the user's answers
+// ("cited" events, blueprint 4.8). Counted all time, because the mock events are
+// older than any recent window. A new endpoint, not in blueprint section 11 yet.
+// No question text and no other user's events ever leave this function.
+/**
+ * @returns {Promise<{department: {id: string, name: string, colorKey: string, iconKey: string}, count: number}[]>}
+ */
+export async function getMyCitedDepartments() {
+  await delay();
+  const user = getMockCurrentUser(); // read AFTER the delay, like every other service
+  const documentById = new Map(db.documents.map((d) => [d.id, d]));
+
+  const countByDepartment = new Map();
+  for (const event of db.activityEvents) {
+    if (event.type !== 'cited' || event.userId !== user.id) continue;
+    const doc = documentById.get(event.documentId);
+    // Same rule as every list: no archived documents, nothing the user cannot read
+    if (!doc || doc.archivedAt || !canReadDocument(user, doc)) continue;
+    countByDepartment.set(doc.departmentId, (countByDepartment.get(doc.departmentId) ?? 0) + 1);
+  }
+
+  const rows = [];
+  for (const [departmentId, count] of countByDepartment) {
+    const department = db.departments.find((d) => d.id === departmentId);
+    if (!department) continue;
+    rows.push({
+      department: {
+        id: department.id,
+        name: department.name,
+        colorKey: department.colorKey,
+        iconKey: department.iconKey,
+      },
+      count,
+    });
+  }
+
+  // Most cited first; equal counts fall back to the name so the order is stable
+  rows.sort((a, b) => b.count - a.count || a.department.name.localeCompare(b.department.name));
+  return clone(rows);
+}
