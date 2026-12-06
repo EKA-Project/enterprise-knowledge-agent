@@ -9,7 +9,10 @@ import PinnedDocumentsPanel from "../shared/PinnedDocumentsPanel.jsx";
 import AdminGrowthTrends from "./AdminGrowthTrends.jsx";
 
 import pageMetadata from "../../../config/pageMetadata.js";
-import adminMetrics from "./adminDashboardData.js";
+import useAdminDashboard from "../../../hooks/useAdminDashboard.js";
+import { formatGreeting, formatHeroDate } from "../../../utils/greeting.js";
+import { buildAdminMetrics, STORAGE_LABEL } from "./adminMetrics.js";
+import { buildAdminTrends } from "./adminTrends.js";
 import { BrainCircuit } from "lucide-react";
 function AdminOverview() {
   // ─────────────────────────────────────────────
@@ -17,6 +20,12 @@ function AdminOverview() {
   // ─────────────────────────────────────────────
 
   const hero = pageMetadata.dashboard.admin;
+
+  // One request for everything the cards need (see useAdminDashboard). While it
+  // loads or after it failed, data is null and the cards show "—".
+  const { data, error, reload } = useAdminDashboard();
+  const metrics = buildAdminMetrics(data);
+  const trends = data ? buildAdminTrends(data) : null;
 
   // ─────────────────────────────────────────────
   // Render
@@ -28,8 +37,8 @@ function AdminOverview() {
           Hero section
       ───────────────────────────────────────── */}
       <PageHero
-        eyebrow={hero.eyebrow}
-        title={hero.title}
+        eyebrow={formatHeroDate()}
+        title={data ? formatGreeting(data.user.name) : "Welcome back."}
         description={hero.description}
         status={
           <span className="flex items-center gap-2">
@@ -47,10 +56,25 @@ function AdminOverview() {
           Overview metrics
       ───────────────────────────────────────── */}
 
+      {error && (
+        <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-(--border-medium) bg-(--bg-surface) px-5 py-3 shadow-(--shadow-sm)">
+          <p className="text-[0.85rem] text-(--text-secondary)">
+            Could not load the dashboard numbers.
+          </p>
+          <button
+            type="button"
+            onClick={reload}
+            className="cursor-pointer text-[0.85rem] font-semibold text-(--primary) hover:underline"
+          >
+            Try again
+          </button>
+        </div>
+      )}
+
       <div className="mt-6 grid grid-cols-4 gap-5">
-        {adminMetrics.map((metric) => {
+        {metrics.map((metric) => {
           // Storage metric uses custom content.
-          if (metric.label === "STORAGE CAPACITY") {
+          if (metric.label === STORAGE_LABEL) {
             return (
               <MetricCard
                 key={metric.label}
@@ -58,7 +82,10 @@ function AdminOverview() {
                 icon={metric.icon}
                 iconColor={metric.iconColor}
               >
-                <StorageMetric />
+                <StorageMetric
+                  usedBytes={data?.storage.usedBytes ?? null}
+                  quotaBytes={data?.storage.quotaBytes ?? null}
+                />
               </MetricCard>
             );
           }
@@ -116,7 +143,10 @@ function AdminOverview() {
             </Link>
           </div>
 
-          <AdminKnowledgeActivity />
+          <AdminKnowledgeActivity
+            items={data?.activity ?? null}
+            failed={Boolean(error)}
+          />
         </div>
       </div>
 
@@ -130,7 +160,7 @@ function AdminOverview() {
           Growth trends
       ───────────────────────────────────────── */}
 
-      <AdminGrowthTrends />
+      <AdminGrowthTrends trends={trends} failed={Boolean(error)} />
     </div>
   );
 }

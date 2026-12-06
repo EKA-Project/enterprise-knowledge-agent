@@ -1,21 +1,39 @@
-import { ShieldCheck, FileCheck, MessageCircle } from "lucide-react";
-import { knowledgeActivity } from "./adminDashboardData.js";
+import { Eye, Quote, Upload } from "lucide-react";
+import toActivityView from "./activityView.js";
 
-function AdminKnowledgeActivity() {
-  const activityIcons = {
-    upload: ShieldCheck,
-    document: FileCheck,
-    question: MessageCircle,
-  };
+// Icon and colour for each kind of activity (the kinds come from activityService).
+const activityIcons = {
+  upload: Upload,
+  opened: Eye,
+  cited: Quote,
+};
 
-  const activityStyles = {
-    upload: "bg-[#ecfdf5] text-[#10b981]",
-    document: "bg-[#fff7ed] text-[#f97316]",
-    question: "bg-[#f5f3ff] text-[#8b5cf6]",
-  };
+const activityStyles = {
+  upload: "bg-[#ecfdf5] text-[#10b981]",
+  opened: "bg-[#fff7ed] text-[#f97316]",
+  cited: "bg-[#f5f3ff] text-[#8b5cf6]",
+};
+
+// items: the newest activity from getRecentActivity, or null while it loads.
+// failed: true when the dashboard request failed (AdminOverview shows the retry banner).
+function AdminKnowledgeActivity({ items = null, failed = false }) {
+  const knowledgeActivity = (items ?? []).map((item) => toActivityView(item));
+
+  // One message instead of the list when there is nothing to show
+  const emptyText = failed
+    ? "Activity is unavailable right now."
+    : !items
+      ? "Loading activity…"
+      : items.length === 0
+        ? "No recent activity yet."
+        : null;
 
   return (
     <section className="flex flex-col gap-1.5 rounded-3xl border border-(--border-subtle) bg-(--bg-surface) p-4 shadow-(--shadow-sm)">
+      {emptyText && (
+        <p className="p-3 text-[12px] text-(--text-muted)">{emptyText}</p>
+      )}
+
       {knowledgeActivity.map((activity, index) => {
         const Icon = activityIcons[activity.type];
 
