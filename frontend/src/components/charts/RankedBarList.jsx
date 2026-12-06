@@ -82,7 +82,7 @@ function RankedBarList({ data, headerAction }) {
                       <span
                         className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[0.55rem] font-bold"
                         style={{
-                          backgroundColor: `${color}1f`,
+                          backgroundColor: `color-mix(in srgb, ${color} 12%, transparent)`,
                           color,
                         }}
                       >
@@ -111,7 +111,7 @@ function RankedBarList({ data, headerAction }) {
                       backgroundColor: color,
                       transform: isHovered ? "scaleX(1.02)" : "scaleX(1)",
                       filter: isHovered
-                        ? `drop-shadow(0 2px 8px ${color}73)`
+                        ? `drop-shadow(0 2px 8px color-mix(in srgb, ${color} 45%, transparent))`
                         : "none",
                       transformOrigin: "left center",
                     }}

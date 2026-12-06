@@ -641,10 +641,15 @@ function checkMemberUsage() {
         row.dailyQueries.every((n) => Number.isInteger(n) && n >= 0),
       `memberUsage: ${row.userId} needs ${USAGE_DAYS} daily counts, each a whole number of 0 or more`,
     );
-    check(
-      Number.isInteger(row.searches) && row.searches >= 0,
-      `memberUsage: ${row.userId} searches must be a whole number of 0 or more`,
-    );
+    // The two derived series must have the same shape as dailyQueries
+    for (const series of ["dailySearches", "dailyDocumentsOpened"]) {
+      check(
+        Array.isArray(row[series]) &&
+          row[series].length === USAGE_DAYS &&
+          row[series].every((n) => Number.isInteger(n) && n >= 0),
+        `memberUsage: ${row.userId} ${series} needs ${USAGE_DAYS} whole numbers of 0 or more`,
+      );
+    }
 
     const lastActive = Date.parse(row.lastActiveAt);
     check(

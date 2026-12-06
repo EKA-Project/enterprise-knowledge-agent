@@ -1,5 +1,32 @@
 import { Clock, ArrowUpRight } from "lucide-react";
-import { recentQuestions } from "./adminDashboardData.js";
+
+// TEMPORARY hardcoded list. Recent questions come from each user's own chat
+// history, which the data blueprint does not store yet (only unanswered
+// questions are logged, and askers are never shown). Replace this with a
+// service call when chat history exists. The times are typed text, so they do
+// not move with the clock.
+const recentQuestions = [
+  {
+    number: "01",
+    title: "What changed in our pricing strategy this quarter?",
+    meta: "8 min ago • 3 sources",
+  },
+  {
+    number: "02",
+    title: "Summarise the remote work principles",
+    meta: "Yesterday • 1 source",
+  },
+  {
+    number: "03",
+    title: "Who owns the onboarding experience?",
+    meta: "Yesterday • 4 sources",
+  },
+  {
+    number: "04",
+    title: "What are the key Q4 product bets?",
+    meta: "2 days ago • 2 sources",
+  },
+];
 
 function AdminRecentQuestions() {
   return (

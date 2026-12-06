@@ -16,16 +16,10 @@ const USAGE_METRIC_COLORS = {
   },
 };
 
-function MyEkaUsageChart({ data }) {
-  const [activeRange, setActiveRange] = useState("7");
+// One fixed 7-day window. data: { subtext, totalText, trendText, maxValue,
+// data: [{ label, questions, documents, searches }] }, built by the page.
+function MyEkaUsageChart({ data: rangeData }) {
   const [hoveredIndex, setHoveredIndex] = useState(null);
-
-  const rangeData = data[activeRange];
-
-  const handleRangeChange = (range) => {
-    setActiveRange(range);
-    setHoveredIndex(null);
-  };
 
   return (
     <section
@@ -45,22 +39,9 @@ function MyEkaUsageChart({ data }) {
             </p>
           </div>
 
-          <div className="flex items-center gap-[0.2rem] rounded-full border border-(--border-subtle) bg-(--bg-surface-subtle) p-[0.2rem]">
-            {["7", "30", "90"].map((range) => (
-              <button
-                key={range}
-                type="button"
-                className={`cursor-pointer rounded-full px-[0.65rem] py-[0.2rem] font-mono text-[0.6rem] transition-all duration-200 ${
-                  activeRange === range
-                    ? "bg-(--primary) font-bold text-white"
-                    : "font-semibold text-(--text-muted)"
-                }`}
-                onClick={() => handleRangeChange(range)}
-              >
-                {range} Days
-              </button>
-            ))}
-          </div>
+          <span className="rounded-full border border-(--border-subtle) bg-(--bg-surface-subtle) px-[0.65rem] py-[0.2rem] font-mono text-[0.6rem] font-semibold text-(--text-muted)">
+            Last 7 days
+          </span>
         </div>
 
         {/* Legend */}
@@ -172,9 +153,11 @@ function MyEkaUsageChart({ data }) {
           )}
         </span>
 
-        <span className="shrink-0 font-semibold text-(--primary)">
-          +28% vs previous period
-        </span>
+        {rangeData.trendText && (
+          <span className="shrink-0 font-semibold text-(--primary)">
+            {rangeData.trendText}
+          </span>
+        )}
       </div>
     </section>
   );

@@ -79,4 +79,20 @@ export const activityEvents = [
   // Two people asked about vendor contract approval (feeds fnd_003)
   { id: "evt_0058", type: "question_unanswered", userId: "usr_017", documentId: null, occurredAt: "2026-10-19T09:40:00Z", payload: { text: "What is the vendor contract approval process?", reason: "low_similarity", bestScore: 0.44 } },
   { id: "evt_0059", type: "question_unanswered", userId: "usr_016", documentId: null, occurredAt: "2026-10-21T15:10:00Z", payload: { text: "Who handles vendor contract approval over 50k?", reason: "low_similarity", bestScore: 0.37 } },
+
+  // ── cited in Md Adnaan's answers (feeds "My Query Topics" on his dashboard) ──
+  // Each date is older than that document's newest cited event, so lastCitedAt
+  // does not change. Documents without sections use sectionId: null (see the
+  // mock limitation at the top of this file).
+  { id: "evt_0060", type: "cited", userId: "usr_019", documentId: "doc_001", occurredAt: "2026-10-15T09:20:00Z", payload: { sectionId: "sec_001_02", chunkId: "chk_0139" } },
+  { id: "evt_0061", type: "cited", userId: "usr_019", documentId: "doc_001", occurredAt: "2026-10-21T14:10:00Z", payload: { sectionId: "sec_001_03", chunkId: "chk_0146" } },
+  { id: "evt_0062", type: "cited", userId: "usr_019", documentId: "doc_003", occurredAt: "2026-10-14T10:05:00Z", payload: { sectionId: "sec_003_04", chunkId: "chk_0385" } },
+  { id: "evt_0063", type: "cited", userId: "usr_019", documentId: "doc_003", occurredAt: "2026-10-17T15:30:00Z", payload: { sectionId: "sec_003_02", chunkId: "chk_0364" } },
+  { id: "evt_0064", type: "cited", userId: "usr_019", documentId: "doc_007", occurredAt: "2026-10-16T11:00:00Z", payload: { sectionId: "sec_007_02", chunkId: "chk_0701" } },
+  { id: "evt_0065", type: "cited", userId: "usr_019", documentId: "doc_007", occurredAt: "2026-10-23T09:40:00Z", payload: { sectionId: "sec_007_03", chunkId: "chk_0706" } },
+  { id: "evt_0066", type: "cited", userId: "usr_019", documentId: "doc_009", occurredAt: "2026-10-15T13:25:00Z", payload: { sectionId: "sec_009_02", chunkId: "chk_0905" } },
+  { id: "evt_0067", type: "cited", userId: "usr_019", documentId: "doc_009", occurredAt: "2026-10-22T10:50:00Z", payload: { sectionId: "sec_009_03", chunkId: "chk_0907" } },
+  { id: "evt_0068", type: "cited", userId: "usr_019", documentId: "doc_014", occurredAt: "2026-10-19T16:15:00Z", payload: { sectionId: null, chunkId: "chk_1404" } },
+  { id: "evt_0069", type: "cited", userId: "usr_019", documentId: "doc_006", occurredAt: "2026-10-21T09:05:00Z", payload: { sectionId: null, chunkId: "chk_0602" } },
+  { id: "evt_0070", type: "cited", userId: "usr_019", documentId: "doc_021", occurredAt: "2026-10-18T12:30:00Z", payload: { sectionId: null, chunkId: "chk_2103" } },
 ];

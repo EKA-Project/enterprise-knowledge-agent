@@ -4,7 +4,9 @@
 // usageService reads this file.
 //
 // Every total the dashboard shows (7, 14 and 30 days, weekly bars, department
-// velocity, growth %) is calculated from dailyQueries, never typed.
+// velocity, growth %) is calculated from the daily series, never typed.
+// dailyQueries is typed or generated below; dailySearches and
+// dailyDocumentsOpened are derived from it at the end of the file.
 // 60 days = two 30-day periods, so "growth vs previous period" is real.
 // The Engineering & DevOps rows are typed by hand below. Every other active user
 // (the admin included) gets generated rows at the end of the file, so every
@@ -14,7 +16,7 @@
 /** @param {number} hours */
 const hoursAgo = (hours) => new Date(Date.now() - hours * 3_600_000).toISOString();
 
-/** @type {import('../../types/usage.js').MemberUsage[]} */
+/** @type {import('../../types/usage.js').MemberUsageInput[]} */
 const engineeringUsage = [
   {
     userId: "usr_003", // Aryaan Raza (manager)
@@ -23,7 +25,6 @@ const engineeringUsage = [
       0,2,3,4,3,2,3,0,1,3,3,4,3,4,3,1,0,3,4,4,
       3,5,1,0,3,4,3,4,3,0,1,4,3,5,4,3,1,0,3,2,
     ],
-    searches: 28,
     lastActiveAt: hoursAgo(1),
   },
   {
@@ -33,7 +34,6 @@ const engineeringUsage = [
       0,3,4,5,4,3,4,1,0,4,5,4,5,4,4,1,1,4,5,5,
       4,6,1,0,4,5,4,5,4,1,0,5,4,6,5,4,1,0,4,3,
     ],
-    searches: 35,
     lastActiveAt: hoursAgo(26),
   },
   {
@@ -43,7 +43,6 @@ const engineeringUsage = [
       0,1,2,3,2,1,2,0,0,2,2,3,2,3,2,0,0,2,3,3,
       2,3,0,0,2,3,2,3,2,0,0,3,2,3,3,2,0,0,2,1,
     ],
-    searches: 14,
     lastActiveAt: hoursAgo(70),
   },
   {
@@ -53,27 +52,24 @@ const engineeringUsage = [
       0,2,3,3,3,2,3,0,1,3,3,4,3,3,3,1,0,3,4,3,
       3,4,1,0,3,3,3,4,3,0,1,4,3,4,4,3,1,0,3,2,
     ],
-    searches: 22,
     lastActiveAt: hoursAgo(5),
   },
   {
-    userId: "usr_019", // Liam O'Connor
+    userId: "usr_019", // Md Adnaan
     dailyQueries: [
       4,5,6,5,4,1,1,5,6,5,4,6,1,0,5,5,6,4,5,1,
       1,4,5,6,5,4,5,1,1,5,6,5,6,5,5,1,1,5,6,6,
       5,7,1,1,5,6,5,6,5,1,1,6,5,7,6,5,1,0,5,4,
     ],
-    searches: 48,
     lastActiveAt: hoursAgo(0.25),
   },
   {
-    userId: "usr_020", // Vikram Shah
+    userId: "usr_020", // Md Furqaan
     dailyQueries: [
       2,2,3,2,2,0,0,2,3,2,2,3,0,0,2,2,2,2,3,0,
       0,2,2,3,2,2,2,0,0,2,3,2,3,2,2,0,0,2,3,2,
       2,3,0,0,2,3,2,3,2,0,0,3,2,3,3,2,0,0,2,2,
     ],
-    searches: 18,
     lastActiveAt: hoursAgo(3),
   },
   {
@@ -83,7 +79,6 @@ const engineeringUsage = [
       0,3,4,4,4,3,4,0,1,4,4,5,4,4,4,1,0,4,5,4,
       4,5,1,0,4,4,4,5,4,0,1,5,4,5,5,4,1,0,4,3,
     ],
-    searches: 31,
     lastActiveAt: hoursAgo(6),
   },
   {
@@ -93,7 +88,6 @@ const engineeringUsage = [
       0,1,2,2,2,1,2,0,0,2,2,2,2,2,2,0,0,2,2,2,
       1,2,0,0,2,2,1,2,2,0,0,2,1,2,2,1,0,0,2,1,
     ],
-    searches: 9,
     lastActiveAt: hoursAgo(52),
   },
   {
@@ -103,7 +97,6 @@ const engineeringUsage = [
       0,2,3,3,3,2,3,0,1,3,3,4,3,3,3,1,0,3,4,3,
       3,5,1,0,4,3,4,4,3,0,1,4,4,4,5,3,1,0,3,3,
     ],
-    searches: 20,
     lastActiveAt: hoursAgo(2),
   },
 ];
@@ -150,33 +143,66 @@ function generateDailyQueries(userId, weekdayLevel) {
   });
 }
 
-// [userId, typical questions per weekday, searches in 30 days, hours since last active]
-/** @type {[string, number, number, number][]} */
+// [userId, typical questions per weekday, hours since last active]
+/** @type {[string, number, number][]} */
 const GENERATED_ROWS = [
-  ["usr_001", 2, 12, 2], // Raza (admin)
-  ["usr_002", 3, 19, 4], // Priya Nair (HR manager)
-  ["usr_004", 3, 21, 9], // Marcus Chen (PROD manager)
-  ["usr_006", 2, 15, 30], // Sofia Alvarez (SEC manager)
-  ["usr_007", 3, 24, 7], // Jordan Blake (GTM manager)
-  ["usr_008", 2, 11, 55], // Helena Ortiz (LEGAL manager)
-  ["usr_011", 3, 20, 3], // Tom Reyes
-  ["usr_012", 2, 13, 28], // Aisha Khan
-  ["usr_013", 4, 33, 1], // Leo Fischer
-  ["usr_014", 3, 22, 12], // Mei Tanaka
-  ["usr_015", 2, 10, 80], // Omar Haddad
-  ["usr_016", 3, 17, 6], // Clara Dubois
-  ["usr_017", 1, 8, 100], // Ravi Menon
+  ["usr_001", 2, 2], // Raza (admin)
+  ["usr_002", 3, 4], // Priya Nair (HR manager)
+  ["usr_004", 3, 9], // Marcus Chen (PROD manager)
+  ["usr_006", 2, 30], // Sofia Alvarez (SEC manager)
+  ["usr_007", 3, 7], // Jordan Blake (GTM manager)
+  ["usr_008", 2, 55], // Helena Ortiz (LEGAL manager)
+  ["usr_011", 3, 3], // Tom Reyes
+  ["usr_012", 2, 28], // Aisha Khan
+  ["usr_013", 4, 1], // Leo Fischer
+  ["usr_014", 3, 12], // Mei Tanaka
+  ["usr_015", 2, 80], // Omar Haddad
+  ["usr_016", 3, 6], // Clara Dubois
+  ["usr_017", 1, 100], // Ravi Menon
 ];
 
-/** @type {import('../../types/usage.js').MemberUsage[]} */
-const generatedUsage = GENERATED_ROWS.map(
-  ([userId, weekdayLevel, searches, hoursSinceActive]) => ({
-    userId,
-    dailyQueries: generateDailyQueries(userId, weekdayLevel),
-    searches,
-    lastActiveAt: hoursAgo(hoursSinceActive),
-  }),
-);
+/** @type {import('../../types/usage.js').MemberUsageInput[]} */
+const generatedUsage = GENERATED_ROWS.map(([userId, weekdayLevel, hoursSinceActive]) => ({
+  userId,
+  dailyQueries: generateDailyQueries(userId, weekdayLevel),
+  lastActiveAt: hoursAgo(hoursSinceActive),
+}));
+
+// ── Derived series: searches and documents opened ───────────────────
+// They follow the same busy and quiet days as questions, so one person's three
+// series look like one real person. Seeded per user and per series, so the
+// numbers never change between reloads. The ratios keep the 30-day searches
+// close to the values that used to be typed for the manager roster.
+const SEARCHES_PER_QUESTION = 0.35;
+const DOCUMENTS_PER_QUESTION = 0.6;
+
+/**
+ * One daily series from the question counts: a fixed share of each day's
+ * questions, plus a little random wobble, never below zero.
+ * @param {number[]} dailyQueries
+ * @param {number} perQuestion  average events per question
+ * @param {number} seed
+ * @returns {number[]}
+ */
+function deriveDailySeries(dailyQueries, perQuestion, seed) {
+  const random = seededRandom(seed);
+  return dailyQueries.map((questions) =>
+    Math.max(0, Math.round(questions * perQuestion + (random() - 0.5))),
+  );
+}
+
+/**
+ * @param {import('../../types/usage.js').MemberUsageInput} row
+ * @returns {import('../../types/usage.js').MemberUsage}
+ */
+function withActivitySeries(row) {
+  const seed = Number(row.userId.replace("usr_", "")) * 9973;
+  return {
+    ...row,
+    dailySearches: deriveDailySeries(row.dailyQueries, SEARCHES_PER_QUESTION, seed + 1),
+    dailyDocumentsOpened: deriveDailySeries(row.dailyQueries, DOCUMENTS_PER_QUESTION, seed + 2),
+  };
+}
 
 /** @type {import('../../types/usage.js').MemberUsage[]} */
-export const memberUsage = [...engineeringUsage, ...generatedUsage];
+export const memberUsage = [...engineeringUsage, ...generatedUsage].map(withActivitySeries);

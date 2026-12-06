@@ -12,6 +12,11 @@ export const bookmarks = [
   { userId: "usr_005", documentId: "doc_009", createdAt: "2026-10-03T10:00:00Z" },
   { userId: "usr_005", documentId: "doc_014", createdAt: "2026-10-01T10:00:00Z" },
   { userId: "usr_005", documentId: "doc_003", createdAt: "2026-09-10T10:00:00Z" },
+  // Md Adnaan (ENG employee); every document here is readable by an ENG employee
+  { userId: "usr_019", documentId: "doc_007", createdAt: "2026-10-24T10:00:00Z" },
+  { userId: "usr_019", documentId: "doc_001", createdAt: "2026-10-18T09:00:00Z" },
+  { userId: "usr_019", documentId: "doc_021", createdAt: "2026-10-16T09:00:00Z" },
+  { userId: "usr_019", documentId: "doc_009", createdAt: "2026-10-15T09:00:00Z" },
   // Aryaan Raza (ENG manager)
   { userId: "usr_003", documentId: "doc_001", createdAt: "2026-10-13T09:00:00Z" },
   { userId: "usr_003", documentId: "doc_021", createdAt: "2026-10-02T09:00:00Z" },

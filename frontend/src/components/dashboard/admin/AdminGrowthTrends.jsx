@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import DocumentGrowthChart from "../../charts/DocumentGrowthChart.jsx";
 import ActiveUsersChart from "../../charts/ActiveUsersChart.jsx";
-import QuestionsAnsweredChart from "../../charts/QuestionsAnsweredChart.jsx";
+import DepartmentActivityChart from "../../charts/DepartmentActivityChart.jsx";
 
 /*
  * ============================================================
@@ -27,7 +27,7 @@ const chartCards = [
     subtitle: "Weekly active members across organization",
   },
   {
-    eyebrow: "QUESTIONS ASKED",
+    eyebrow: "DEPARTMENT ACTIVITY",
   },
 ];
 
@@ -219,10 +219,9 @@ function AdminGrowthTrends({ trends = null, failed = false }) {
             {index === 2 && (
               <div className="-mt-4">
                 {trends ? (
-                  <QuestionsAnsweredChart
-                    data={trends.questions.data}
-                    defaultMetric={trends.questions.defaultMetric}
-                    range={trends.questions.range}
+                  <DepartmentActivityChart
+                    data={trends.departmentActivity.data}
+                    defaultMetric={trends.departmentActivity.defaultMetric}
                   />
                 ) : (
                   <p className="mt-8 text-[12px] text-(--text-muted)">
