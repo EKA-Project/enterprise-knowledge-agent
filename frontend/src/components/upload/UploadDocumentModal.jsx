@@ -19,7 +19,7 @@ import {
   StartVectorIngestionButton,
   CancelButton,
   DoneButton,
-} from "../common/ActionButtons.jsx";
+} from "../common/Button/ActionButtons.jsx";
 /* ==========================================================================
    Constants and small helpers
    ========================================================================== */

@@ -14,7 +14,7 @@ import AskQuestionBanner from '../components/knowledge/AskQuestionBanner.jsx';
 import '../styles/knowledge.css';
 import DemoStatesBar from '../components/knowledge/DemoStatesBar';
 import SectionState from '../components/knowledge/SectionState';
-import Button from '../components/common/Button.jsx';
+import Button from '../components/common/Button/Button.jsx';
 import PageHero from '../components/common/PageHero.jsx';
 import pageMetadata from '../config/pageMetadata.js';
 // EKA-EDIT: replaces the KnowledgeData import (line 13)

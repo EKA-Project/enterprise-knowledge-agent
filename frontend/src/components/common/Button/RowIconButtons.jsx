@@ -1,5 +1,4 @@
 import { Eye, Pencil, RefreshCw, UserX } from "lucide-react";
-import Tooltip from "./Tooltip";
 
 /* ==========================================================================
    RowIconButtons  (components/common/RowIconButtons.jsx)

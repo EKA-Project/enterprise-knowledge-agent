@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Archive, X } from 'lucide-react';
-import Button from '../../common/Button';
-import { CancelButton } from '../../common/ActionButtons';
+import Button from '../../common/Button/Button';
+import { CancelButton } from '../../common/Button/ActionButtons';
 
 // Archive / Unarchive confirm dialog (Oct-20 video). `archived` = current state.
 function ArchiveModal({ title, archived, onClose, onConfirm }) {

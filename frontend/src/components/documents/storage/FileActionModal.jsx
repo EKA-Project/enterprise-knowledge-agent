@@ -5,7 +5,7 @@ import '../../../styles/Document.css';
 // EKA-EDIT: top
 import { formatFileSize } from '../../../utils/formatFileSize.js';
 import Modal from '../../common/Modal.jsx';
-import { CancelButton } from '../../common/ActionButtons.jsx';
+import { CancelButton } from '../../common/Button/ActionButtons.jsx';
 
 // Two-tone flame (red outer, orange inner) for the purge modal
 function FlameIcon({ size = 16 }) {

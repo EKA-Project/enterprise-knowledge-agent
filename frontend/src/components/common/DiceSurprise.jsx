@@ -1,5 +1,5 @@
 import { Sparkle } from "lucide-react";
-import { SurpriseMeButton } from "./ActionButtons";
+import { SurpriseMeButton } from "./Button/ActionButtons";
 import DiceIcon from "../icons/DiceIcon";
 import useSurprise from "../../hooks/useSurprise";
 

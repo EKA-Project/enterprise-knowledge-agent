@@ -2,7 +2,7 @@ import { useState } from "react";
 import { UserX } from "lucide-react";
 import Modal from "./Modal.jsx";
 import Badge from "./Badge.jsx";
-import { CancelButton, RemoveFromTeamButton } from "./ActionButtons.jsx";
+import { CancelButton, RemoveFromTeamButton } from "./Button/ActionButtons.jsx";
 
 /* ==========================================================================
    RemoveMemberModal  (components/common/RemoveMemberModal.jsx)

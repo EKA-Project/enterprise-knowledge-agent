@@ -17,7 +17,7 @@ import {
   Save
 } from "lucide-react";
 import Button from "./Button";
-import '../../styles/Document.css';
+import '../../../styles/Document.css';
 import DiceIcon from "../../icons/DiceIcon";
 import TrashLidIcon from "../../icons/TrashLidIcon";
 

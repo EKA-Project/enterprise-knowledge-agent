@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AlertCircle, RefreshCw, Upload, X } from "lucide-react";
-import Button from "../common/Button.jsx";
+import Button from "../common/Button/Button.jsx";
 import {
   ACCEPTED_EXTENSIONS,
   ACCEPTED_LABEL,

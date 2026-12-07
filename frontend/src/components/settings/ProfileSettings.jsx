@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
 import SettingsPanel from "./SettingsPanel";
 import Input from "../common/Input";
-import Button from "../common/Button";
+import Button from "../common/Button/Button";
 import Badge from "../common/Badge";
 import TypedConfirmModal from "../common/TypedConfirmModal";
 import { ROLE_ACCESS } from "./settingsConfig";

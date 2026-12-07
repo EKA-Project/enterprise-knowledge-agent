@@ -10,7 +10,7 @@ import DataTable from '../../common/DataTable.jsx';
 import AnimatedBin, {
   RestoreButton,
   PurgeButton,
-} from '../../common/ActionButtons.jsx';
+} from '../../common/Button/ActionButtons.jsx';
 import '../../../styles/Document.css';
 
 // Collapsed by default. Sizes measured on the 1920px frame

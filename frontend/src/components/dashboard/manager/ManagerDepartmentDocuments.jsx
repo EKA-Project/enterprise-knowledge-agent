@@ -6,12 +6,12 @@ import DataTable from "../../common/DataTable";
 import {
   IngestDocumentButton,
   IngestionLibraryButton,
-} from "../../common/ActionButtons";
+} from "../../common/Button/ActionButtons";
 import {
   ViewButton,
   EditButton,
   ReindexButton,
-} from "../../common/RowIconButtons";
+} from "../../common/Button/RowIconButtons";
 import useUpload from "../../../hooks/useUpload";
 import useDepartmentDocuments from "../../../hooks/useDepartmentDocuments";
 import { reindexDocument } from "../../../services/documentService.js";

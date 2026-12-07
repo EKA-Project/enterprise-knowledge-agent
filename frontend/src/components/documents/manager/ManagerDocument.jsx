@@ -2,7 +2,7 @@ import PageHero from '../../common/PageHero.jsx';
 import DocumentContent from '../shared/DocumentContent.jsx';
 import useUpload from '../../../hooks/useUpload.js';
 import pageMetadata from '../../../config/pageMetadata.js';
-import { IngestDocumentButton } from '../../common/ActionButtons.jsx';
+import { IngestDocumentButton } from '../../common/Button/ActionButtons.jsx';
 
 
 // Manager view: ingest button + document grid. No health overview or storage.

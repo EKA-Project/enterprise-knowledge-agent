@@ -2,7 +2,7 @@ import { useState } from "react";
 import SettingsPanel, { SettingRow, SubSection } from "./SettingsPanel";
 import { Select } from "../common/Input";
 import Checkbox from "../common/Checkbox";
-import Button from "../common/Button";
+import Button from "../common/Button/Button";
 import DestructiveModal from "../common/DestructiveModal";
 import { RETENTION } from "./settingsConfig";
 

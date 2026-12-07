@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { getDepartments } from '../../../services/departmentService.js';
 
 import Modal from '../../common/Modal.jsx';
-import Button from '../../common/Button.jsx';
-import { CancelButton } from '../../common/ActionButtons.jsx';
+import Button from '../../common/Button/Button.jsx';
+import { CancelButton } from '../../common/Button/ActionButtons.jsx';
 const field =
   'mt-1.5 w-full rounded-lg border border-(--border-medium) bg-(--bg-surface) px-3 py-2 text-xs text-(--text-primary) outline-none focus:border-(--primary)';
 

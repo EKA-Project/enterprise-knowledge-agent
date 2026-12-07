@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import CitationList from './CitationList';
-import ActionRating from '../common/ActionRating';
+import ActionRating from '../common/Button/ActionRating';
 import { AlertIcon, EditIcon, RefreshIcon } from './ChatIcons';
 import { MONO, SERIF, contentToLines, contentToPlainText, revealLines } from './ChatUtils';
 // ---------------- user message: the question (or its inline editor) ----------------

@@ -1,6 +1,6 @@
 import { Sparkles, ArrowRight } from "lucide-react";
 import HighlightedText from "./HighlightedText";
-import ActionRating from "../common/ActionRating";
+import ActionRating from "../common/Button/ActionRating";
 
 // Grounded answer card component
 export default function GroundedAnswerCard({

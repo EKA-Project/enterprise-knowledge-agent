@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "../styles/analytics.css";
 import pageMetadata from "../config/pageMetadata";
 import PageHero from "../components/common/PageHero";
-import { ExportAuditButton } from "../components/common/ActionButtons";
+import { ExportAuditButton } from "../components/common/Button/ActionButtons.jsx";
 import HealthMetricsRow from "../components/analytics/HealthMetricsRow";
 import IngestionAuditPanel from "../components/analytics/IngestionAuditPanel";
 import ContradictionCard from "../components/analytics/ContradictionCard";

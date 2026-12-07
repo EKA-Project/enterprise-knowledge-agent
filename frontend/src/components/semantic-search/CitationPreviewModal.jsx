@@ -1,5 +1,5 @@
 import Modal from "../common/Modal.jsx";
-import Button from "../common/Button.jsx";
+import Button from "../common/Button/Button.jsx";
 import HighlightedText from "./HighlightedText";
 
 function InfoField({ icon, label, className = "", children }) {

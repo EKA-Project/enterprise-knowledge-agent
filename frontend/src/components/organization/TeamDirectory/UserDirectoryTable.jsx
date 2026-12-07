@@ -1,4 +1,4 @@
-import { ViewButton, EditButton, RemoveButton, ReindexButton } from "../../common/RowIconButtons";
+import { ViewButton, EditButton, RemoveButton, ReindexButton } from "../../common/Button/RowIconButtons";
 import DepartmentIcon from "./DepartmentIcon";
 import { Crown, Globe, Star, User } from "lucide-react";
 import { getInitials, ROLE_LABELS } from "../OrganizationData";
