@@ -8,7 +8,7 @@ import {
 } from 'react';
 
 import { createPortal } from 'react-dom';
-import Toast from '../components/common/Toast.jsx';
+import Toast from '../components/common/Feedback/Toast.jsx';
 
 const ToastContext = createContext(null);
 

@@ -1,5 +1,5 @@
 // Adjust this path to wherever your common folder is relative to this file.
-import ToastItem from '../common/Toast.jsx';
+import ToastItem from '../common/Feedback/Toast.jsx';
 
 export default function ToastStack({ toasts, onDismiss }) {
   return (
