@@ -3,8 +3,8 @@ import SettingsPanel, {
   SettingRow,
   SubSection,
 } from "./SettingsPanel";
-import { Select } from "../common/Input";
-import Checkbox from "../common/Checkbox";
+import { Select } from "../common/Form/Input";
+import Checkbox from "../common/Form/Checkbox";
 import { LANGUAGES } from "./settingsConfig";
 import MascotPicker from "./preferences/mascot/MascotPicker";
 import SoundSettings from "./preferences/sound/SoundSettings";

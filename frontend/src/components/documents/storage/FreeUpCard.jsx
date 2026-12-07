@@ -4,7 +4,7 @@ import { AlertTriangle, Archive, ClipboardList, Copy, History, Lock, RotateCcw, 
 
 import { DeptPill, StatusPill } from './StorageBits';
 import CustomThresholdModal from './CustomThresholdModal';
-import Pagination from '../../common/Pagination.jsx';
+import Pagination from '../../common/Table/Pagination.jsx';
 import Badge from '../../common/Badge.jsx';
 import { formatFileSize } from '../../../utils/formatFileSize.js';
 import { formatRelativeTime } from '../../../utils/formatRelativeTime.js';

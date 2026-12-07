@@ -6,7 +6,7 @@ import { getCollection } from '../../../services/departmentService.js';
 import { getDepartmentTheme } from '../../../config/departmentTheme.js';
 import { formatFileSize } from '../../../utils/formatFileSize.js';
 import { formatRelativeTime } from '../../../utils/formatRelativeTime.js'; // CHECK: export name
-import Modal from '../../common/Modal.jsx';
+import Modal from '../../common/Modal/Modal.jsx';
 import CollectionSourceFiles from './CollectionSourceFiles.jsx';
 import CollectionKeywords from './CollectionKeywords.jsx';
 import CollectionPrompts from './CollectionPrompts.jsx';

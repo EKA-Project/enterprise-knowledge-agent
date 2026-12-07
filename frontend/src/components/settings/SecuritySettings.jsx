@@ -1,6 +1,6 @@
 import { useState } from "react";
 import SettingsPanel, { SubSection } from "./SettingsPanel";
-import Input from "../common/Input";
+import Input from "../common/Form/Input";
 import Button from "../common/Button/Button";
 import Badge from "../common/Badge";
 import { INITIAL_DEVICES } from "./settingsConfig";

@@ -4,7 +4,7 @@ import GlossaryCard from './GlossaryCard.jsx';
 import AddGlossaryTermModal from './AddGlossaryTermModal.jsx';
 import SectionState, { SkeletonCards } from '../SectionState.jsx';
 import Button from '../../common/Button/Button.jsx';
-import Pagination from '../../common/Pagination.jsx';
+import Pagination from '../../common/Table/Pagination.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { getGlossaryTerms, saveGlossaryTerm } from '../../../services/glossaryService.js';
 const PAGE_SIZE = 4;

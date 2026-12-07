@@ -2,7 +2,7 @@ import { Pencil, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { getDepartments } from '../../../services/departmentService.js';
 
-import Modal from '../../common/Modal.jsx';
+import Modal from '../../common/Modal/Modal.jsx';
 import Button from '../../common/Button/Button.jsx';
 import { CancelButton } from '../../common/Button/ActionButtons.jsx';
 const field =

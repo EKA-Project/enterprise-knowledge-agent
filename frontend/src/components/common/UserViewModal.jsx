@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Modal from "../common/Modal.jsx";
+import Modal from "../common/Modal/Modal.jsx";
 import Badge from "../common/Badge.jsx";
 import Button from "./Button/Button.jsx";
 import { DoneButton } from "./Button/ActionButtons.jsx";

@@ -9,7 +9,7 @@ import {
   RotateCcw,
   Upload,
 } from "lucide-react";
-import Modal from "../common/Modal.jsx";
+import Modal from "../common/Modal/Modal.jsx";
 import Mascot from "../mascot/Mascot.jsx";
 import { UPLOAD_MASCOT_STATES } from "./uploadMascotStates.js";
 import UploadDropzone from "./UploadDropzone.jsx";

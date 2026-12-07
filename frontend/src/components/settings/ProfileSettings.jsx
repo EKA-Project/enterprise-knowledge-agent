@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
 import SettingsPanel from "./SettingsPanel";
-import Input from "../common/Input";
+import Input from "../common/Form/Input";
 import Button from "../common/Button/Button";
 import Badge from "../common/Badge";
-import TypedConfirmModal from "../common/TypedConfirmModal";
+import TypedConfirmModal from "../common/Modal/TypedConfirmModal";
 import { ROLE_ACCESS } from "./settingsConfig";
 
 export default function ProfileSettings({ role = "Admin", toast }) {

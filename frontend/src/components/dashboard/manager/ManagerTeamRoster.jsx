@@ -1,8 +1,8 @@
 import { Copy, KeyRound } from "lucide-react";
 import { useMemo, useState } from "react";
-import TableContainer from "../../common/TableContainer";
-import DataTable from "../../common/DataTable";
-import Pagination from "../../common/Pagination";
+import TableContainer from "../../common/Table/TableContainer";
+import DataTable from "../../common/Table/DataTable";
+import Pagination from "../../common/Table/Pagination";
 import { AddMemberButton } from "../../common/Button/ActionButtons";
 import { ViewButton, RemoveButton } from "../../common/Button/RowIconButtons";
 import UserViewModal from "../../common/UserViewModal";

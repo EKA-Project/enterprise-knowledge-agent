@@ -1,4 +1,4 @@
-import Modal from "../common/Modal.jsx";
+import Modal from "../common/Modal/Modal.jsx";
 import Button from "../common/Button/Button.jsx";
 import HighlightedText from "./HighlightedText";
 

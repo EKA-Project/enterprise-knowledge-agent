@@ -1,6 +1,6 @@
 import { useState } from "react";
 import SettingsPanel, { SettingRow, SubSection } from "./SettingsPanel";
-import { Select, Textarea } from "../common/Input";
+import { Select, Textarea } from "../common/Form/Input";
 import Button from "../common/Button/Button";
 import { ISSUE_CATEGORIES } from "./settingsConfig";
 

@@ -1,8 +1,8 @@
 import { Box, Download, FileText } from "lucide-react";
 import { useState } from "react";
-import TableContainer from "../../common/TableContainer";
-import Pagination from "../../common/Pagination";
-import DataTable from "../../common/DataTable";
+import TableContainer from "../../common/Table/TableContainer";
+import Pagination from "../../common/Table/Pagination";
+import DataTable from "../../common/Table/DataTable";
 import {
   IngestDocumentButton,
   IngestionLibraryButton,

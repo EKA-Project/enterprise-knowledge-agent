@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import Modal from "../../common/Modal";
+import Modal from "../../common/Modal/Modal";
 import Button from "../../common/Button/Button";
 import { CancelButton } from "../../common/Button/ActionButtons";
 

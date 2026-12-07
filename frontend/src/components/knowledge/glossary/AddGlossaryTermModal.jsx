@@ -1,5 +1,5 @@
 import { BookOpen, Zap } from 'lucide-react';
-import Modal from '../../common/Modal.jsx';
+import Modal from '../../common/Modal/Modal.jsx';
 // EKA-EDIT: departments now come from the service (replaces the KnowledgeData import)
 import { useEffect, useState } from 'react';
 import { getDepartments } from '../../../services/departmentService.js';

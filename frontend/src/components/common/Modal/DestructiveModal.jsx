@@ -1,6 +1,6 @@
 import { AlertTriangle } from "lucide-react";
 import Modal from "./Modal.jsx";
-import Button from "./Button/Button.jsx";
+import Button from "../Button/Button.jsx";
 
 /**
  * title: string

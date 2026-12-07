@@ -1,9 +1,9 @@
 import { useState } from "react";
 import SettingsPanel, { SettingRow, SubSection } from "./SettingsPanel";
-import { Select } from "../common/Input";
-import Checkbox from "../common/Checkbox";
+import { Select } from "../common/Form/Input";
+import Checkbox from "../common/Form/Checkbox";
 import Button from "../common/Button/Button";
-import DestructiveModal from "../common/DestructiveModal";
+import DestructiveModal from "../common/Modal/DestructiveModal";
 import { RETENTION } from "./settingsConfig";
 
 export default function PrivacySettings({ settings, update, toast }) {

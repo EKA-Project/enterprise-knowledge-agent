@@ -1,5 +1,5 @@
 
-import Pagination from '../../common/Pagination.jsx';
+import Pagination from '../../common/Table/Pagination.jsx';
 import { PAGE_SIZES } from './documentFilters';
 
 function DocumentPagination({
