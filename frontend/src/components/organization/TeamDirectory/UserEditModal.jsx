@@ -67,18 +67,7 @@ export default function UserEditModal({ user, departmentNames, onClose, onSubmit
             {departmentNames.map((n) => <option key={n}>{n}</option>)}
           </select>
         </label>
-
-        <label className="block">
-          <span className="flex items-baseline justify-between">
-            <span className={label}>Role</span>
-            <span className={hint}>(Defines administrative privileges)</span>
-          </span>
-          <select value={role} onChange={(e) => setRole(e.target.value)} className={field}>
-            {ROLE_OPTIONS.map(([v, text]) => <option key={v} value={v}>{text}</option>)}
-          </select>
-        </label>
-
-
+        
         <label className="block">
           <span className={label}>Account Status</span>
           <select value={status} onChange={(e) => setStatus(e.target.value)} className={field}>

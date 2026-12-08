@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import DepartmentManagementTab from "./DepartmentManagementTab.jsx";
-import DepartmentCreateModal from "./DepartmentCreateModal.jsx";
-import DepartmentEditModal from "./DepartmentEditModal.jsx";
+import DepartmentFormModal from "./DepartmentFormModal";
 import DepartmentAssignLeadModal from "./DepartmentAssignLeadModal.jsx";
 import DepartmentDeleteModal from "./DepartmentDeleteModal.jsx";
 import {
@@ -10,6 +9,8 @@ import {
   createDepartment,
   deleteDepartment,
 } from "../../../services/departmentService.js";
+import { updateUser } from "../../../services/userService.js";
+import { ROLE_LABELS } from "../OrganizationData";
 
 export default function DepartmentPage({
   departments,
@@ -26,9 +27,9 @@ export default function DepartmentPage({
 
   // Who the service will accept as this department's manager.
   const managerCandidates = (dept) =>
-    rawUsers
-      .filter((u) => u.role === "manager" && u.departmentId === dept.id && u.status === "active")
-      .map((u) => ({ ...u, role: "Manager", department: dept.name }));
+  rawUsers
+    .filter((u) => u.role !== "admin" && u.departmentId === dept.id && u.status === "active" && u.id !== dept.managerId)
+    .map((u) => ({ ...u, role: ROLE_LABELS[u.role], department: dept.name }));
 
   const openDeptModal = (type, id) => setModal({ type, dept: departments.find((d) => d.id === id) });
 
@@ -49,13 +50,32 @@ export default function DepartmentPage({
     }
   };
   const handleAssign = async (dept, userId) => {
+  const next = rawUsers.find((u) => u.id === userId);
+  const wasManager = next.role === "manager";
+  // Everyone else in this department who still holds the manager role: the old lead
+  // plus any strays. Managers who lead a different department are left alone.
+  const toDemote = rawUsers.filter(
+    (u) =>
+      u.departmentId === dept.id &&
+      u.role === "manager" &&
+      u.id !== userId &&
+      !departments.some((d) => d.managerId === u.id && d.id !== dept.id),
+  );
+  try {
+    if (!wasManager) await updateUser(userId, { role: "manager" });
     try {
       await assignManager(dept.id, userId);
-      finish(`👤 Assigned Manager to ${dept.name}`);
     } catch (e) {
-      fail(e);
+      // put the promoted person back, so the department never ends up with two managers
+      if (!wasManager) await updateUser(userId, { role: "employee" }).catch(() => {});
+      throw e;
     }
-  };
+    for (const u of toDemote) await updateUser(u.id, { role: "employee" });
+    finish(`👤 ${next.name} is now the manager of ${dept.name}`);
+  } catch (e) {
+    fail(e);
+  }
+};
   const handleDelete = async (dept, moveToId) => {
     try {
       const { movedUsers, movedDocuments } = await deleteDepartment(dept.id, moveToId);
@@ -78,9 +98,16 @@ export default function DepartmentPage({
         onViewDocs={(dept) => navigate("/documents", { state: { department: dept.name } })}
       />
 
-      {modal?.type === "create" && <DepartmentCreateModal onClose={closeModal} onSubmit={handleCreate} />}
+      {modal?.type === "create" && (
+        <DepartmentFormModal mode="create" onClose={closeModal} onSubmit={handleCreate} />
+      )}
       {modal?.type === "edit" && activeDept && (
-        <DepartmentEditModal initial={activeDept} onClose={closeModal} onSubmit={(data) => handleEdit(activeDept.id, data)} />
+        <DepartmentFormModal
+          mode="edit"
+          initial={activeDept}
+          onClose={closeModal}
+          onSubmit={(data) => handleEdit(activeDept.id, data)}
+        />
       )}
       {modal?.type === "assign" && activeDept && (
         <DepartmentAssignLeadModal
