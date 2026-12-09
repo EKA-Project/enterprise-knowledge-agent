@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { Building2, Check, Pencil } from "lucide-react";
-import Modal from "../../common/Modal.jsx";
-import Button from "../../common/Button.jsx";
-import { CancelButton } from "../../common/ActionButtons.jsx";
+import Modal from "../../common/Modal/Modal.jsx";
+import Button from "../../common/Button/Button.jsx";
+import { CancelButton } from "../../common/Button/ActionButtons.jsx";
 import { DEPARTMENT_COLORS, DEPARTMENT_ICONS, getDepartmentTheme } from "../../../config/departmentTheme.js";
 
 const label = "block text-[0.8rem] font-semibold text-(--text-primary)";

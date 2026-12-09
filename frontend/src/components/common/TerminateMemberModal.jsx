@@ -3,7 +3,7 @@ import { UserX } from "lucide-react";
 import Modal from "./Modal/Modal.jsx";
 import Badge from "./Badge.jsx";
 import Button from "./Button/Button.jsx";
-import { CancelButton } from "./ActionButtons.jsx";
+import { CancelButton } from "./Button/ActionButtons.jsx";
 
 function getInitials(name) {
   return name
