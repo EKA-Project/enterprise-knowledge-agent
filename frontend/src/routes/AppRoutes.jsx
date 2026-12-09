@@ -33,6 +33,7 @@ import SemanticSearchPage from "../pages/SemanticSearchPage.jsx";
 import AnalyticsPage from "../pages/AnalyticsPage.jsx";
 import OrganizationPage from "../pages/OrganizationPage.jsx";
 import SettingsPage from "../pages/SettingsPage.jsx";
+import HelpSupportPage from "../pages/HelpSupportPage.jsx";
 
 function AppRoutes() {
   return (
@@ -146,7 +147,7 @@ function AppRoutes() {
 
         <Route
           path="/help-support"
-          element={<h1>Answers whenever you need them.</h1>}
+          element={<HelpSupportPage />}
         />
       </Route>
     </Routes>
