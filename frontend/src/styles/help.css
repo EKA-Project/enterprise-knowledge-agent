@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Help & Support page  (pages/HelpSupportPage.jsx, components/HelpSupport/)
+   Colours come from theme tokens only. The accordion animation is done with
+   Tailwind classes in FaqItem.jsx; this file holds the keyframes Tailwind has no class for.
+   ========================================================================== */
+
+/* One entrance for the whole page content */
+@keyframes help-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.help-rise {
+  animation: help-rise 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Support Bot drawer: slides in from the right. The exit must stay at or under 150ms,
+   because ModalOverlay unmounts the drawer 150ms after a close is requested. */
+@keyframes help-drawer-in {
+  from {
+    opacity: 0.4;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes help-drawer-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(40%);
+  }
+}
+.help-drawer {
+  animation: help-drawer-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-overlay[data-closing] .help-drawer {
+  animation: help-drawer-out 150ms ease-in forwards;
+}
+
+/* A new message in the bot conversation */
+@keyframes help-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.help-msg-in {
+  animation: help-msg-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-rise,
+  .help-drawer,
+  .modal-overlay[data-closing] .help-drawer,
+  .help-msg-in {
+    animation: none;
+  }
+}
