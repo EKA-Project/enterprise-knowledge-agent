@@ -1,7 +1,7 @@
 // EKA-EDIT: page now uses useStorageData + storageService only. No StorageData, no local bin/purged/restored state.
 import { useCallback, useState } from 'react';
 import { Zap } from 'lucide-react';
-import { ExportAuditButton } from '../components/common/ActionButtons.jsx';
+import { ExportAuditButton } from '../components/common/Button/ActionButtons.jsx';
 import PageHero from '../components/common/PageHero.jsx';
 import pageMetadata from '../config/pageMetadata.js';
 import CapacityCard from '../components/documents/storage/CapacityCard.jsx';

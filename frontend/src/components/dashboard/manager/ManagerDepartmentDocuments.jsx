@@ -1,17 +1,17 @@
 import { Box, Download, FileText } from "lucide-react";
 import { useState } from "react";
-import TableContainer from "../../common/TableContainer";
-import Pagination from "../../common/Pagination";
-import DataTable from "../../common/DataTable";
+import TableContainer from "../../common/Table/TableContainer";
+import Pagination from "../../common/Table/Pagination";
+import DataTable from "../../common/Table/DataTable";
 import {
   IngestDocumentButton,
   IngestionLibraryButton,
-} from "../../common/ActionButtons";
+} from "../../common/Button/ActionButtons";
 import {
   ViewButton,
   EditButton,
   ReindexButton,
-} from "../../common/RowIconButtons";
+} from "../../common/Button/RowIconButtons";
 import useUpload from "../../../hooks/useUpload";
 import useDepartmentDocuments from "../../../hooks/useDepartmentDocuments";
 import { reindexDocument } from "../../../services/documentService.js";

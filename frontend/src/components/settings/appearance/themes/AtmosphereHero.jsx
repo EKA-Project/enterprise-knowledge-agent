@@ -4,7 +4,7 @@ import IconBadge from "../../../icons/IconBadge";
 import ThemeSwatch from "./ThemeSwatch";
 import ResetDefaultButton from "./ResetDefaultButton";
 import TypographySpecimenPill from "../typography/TypographySpecimenPill";
-import SegmentedControl from "../../../common/SegmentedControl";
+import SegmentedControl from "../../../common/Form/SegmentedControl";
 import { SURPRISE_SCOPES } from "../../../../appearance/appearance";
 import { getThemeIcon } from "../../../icons/themeIcons";
 import { DEFAULT_THEME } from "../../../../appearance/theme";

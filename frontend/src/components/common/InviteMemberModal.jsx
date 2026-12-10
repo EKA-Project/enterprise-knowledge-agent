@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Info, Lock, Mail, UserPlus } from "lucide-react";
-import Modal from "./Modal.jsx";
-import { CancelButton, SendInvitationButton } from "./ActionButtons.jsx";
+import Modal from "./Modal/Modal.jsx";
+import { CancelButton, SendInvitationButton } from "./Button/ActionButtons.jsx";
 
 const FORM_ID = "invite-member-form";
 const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;

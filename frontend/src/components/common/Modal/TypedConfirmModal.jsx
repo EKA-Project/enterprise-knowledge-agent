@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
 import Modal from "./Modal";
-import Button from "./Button";
-import { CancelButton } from "./ActionButtons";
+import Button from "../Button/Button";
+import { CancelButton } from "../Button/ActionButtons";
 
 // Danger dialog: the red button stays disabled until the exact word is typed.
 export default function TypedConfirmModal({ title, subtitle, impactsTitle, impacts = [], confirmWord, confirmLabel, onConfirm, onClose }) {

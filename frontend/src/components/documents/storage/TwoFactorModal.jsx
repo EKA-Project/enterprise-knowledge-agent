@@ -5,8 +5,8 @@ import { TypeTile } from './StorageBits';
 import { createChallenge, verifyChallenge } from '../../../services/twoFactorService.js';
 import { formatFileSize } from '../../../utils/formatFileSize.js';
 import '../../../styles/Document.css';
-import Modal from '../../common/Modal.jsx';
-import { CancelButton } from '../../common/ActionButtons.jsx';
+import Modal from '../../common/Modal/Modal.jsx';
+import { CancelButton } from '../../common/Button/ActionButtons.jsx';
 
 // Admin 2FA number matching: tap the same number that is shown above.
 // Sizes measured on the real-size screenshot (modal 610 wide, ~788 tall).

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Zap, RefreshCw, Link2, ArrowRight } from 'lucide-react';
 import '../../../styles/Document.css';
 import Badge from '../../common/Badge.jsx';
-import { ArchiveButton } from '../../common/ActionButtons.jsx';
+import { ArchiveButton } from '../../common/Button/ActionButtons.jsx';
 // Format badge colours come from the theme's --doc-* variables.
 const docBadge = {
   PDF: 'border-(--doc-pdf-border) bg-(--doc-pdf-bg) text-(--doc-pdf-color)',

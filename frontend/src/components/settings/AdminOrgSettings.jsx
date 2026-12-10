@@ -1,10 +1,10 @@
 import { useState } from "react";
 import SettingsPanel, { SettingRow, SubSection } from "./SettingsPanel";
-import Input, { Select } from "../common/Input";
-import Checkbox from "../common/Checkbox";
-import Button from "../common/Button";
+import Input, { Select } from "../common/Form/Input";
+import Checkbox from "../common/Form/Checkbox";
+import Button from "../common/Button/Button";
 import Badge from "../common/Badge";
-import TypedConfirmModal from "../common/TypedConfirmModal";
+import TypedConfirmModal from "../common/Modal/TypedConfirmModal";
 import { DEFAULT_ROLES, FALLBACKS, UPLOAD_PERMISSIONS } from "./settingsConfig";
 
 export default function AdminOrgSettings({ settings, update, toast }) {

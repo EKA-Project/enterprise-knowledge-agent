@@ -1,5 +1,5 @@
 import { Bookmark, Pin, Code2, TrendingUp, Shield, Users, Palette, Scale } from 'lucide-react';
-import DataTable from '../../common/DataTable.jsx';
+import DataTable from '../../common/Table/DataTable.jsx';
 import Badge from '../../common/Badge.jsx';
 import { statusMeta } from './DocumentCard.jsx';
 import DocumentCardMenu from './DocumentCardMenu.jsx';

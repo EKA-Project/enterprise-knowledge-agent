@@ -4,8 +4,8 @@ import {
   THEME_COLLECTIONS,
   themeTag,
 } from "../../../../appearance/theme";
-import Button from "../../../common/Button";
-import SearchInput from "../../../common/SearchInput";
+import Button from "../../../common/Button/Button";
+import SearchInput from "../../../common/Form/SearchInput";
 import { getCollectionIcon } from "../../../icons/collectionIcons";
 import AtmosphereToolbar from "./AtmosphereToolbar";
 import AppearanceHeader from "../AppearanceHeader";

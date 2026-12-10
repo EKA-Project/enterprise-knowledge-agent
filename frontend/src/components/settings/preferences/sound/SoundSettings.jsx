@@ -1,6 +1,6 @@
 import { Volume2, VolumeX } from "lucide-react";
 import useMascotSound from "../../../mascot/useMascotSound.js";
-import ToggleSwitch from "../../../common/ToggleSwitch.jsx";
+import ToggleSwitch from "../../../common/Form/ToggleSwitch.jsx";
 import SoundVolumeControl from "./SoundVolumeControl.jsx";
 
 // Sound card for Settings > Preferences. Sound is off by default; the volume

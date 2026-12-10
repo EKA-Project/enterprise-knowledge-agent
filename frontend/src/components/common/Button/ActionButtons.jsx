@@ -17,9 +17,9 @@ import {
   Save
 } from "lucide-react";
 import Button from "./Button";
-import '../../styles/Document.css';
-import DiceIcon from "../icons/DiceIcon";
-import TrashLidIcon from "../icons/TrashLidIcon";
+import '../../../styles/Document.css';
+import DiceIcon from "../../icons/DiceIcon";
+import TrashLidIcon from "../../icons/TrashLidIcon";
 
 /* ==========================================================================
    Micro-Animated Icons (Respond automatically to button hover)

@@ -14,7 +14,7 @@ import ThreadTabs from '../components/chat/ThreadTabs';
 import HistoryEmptyState from '../components/chat/HistoryEmptyState';
 import { ArchiveIcon, ArrowRightIcon, MessageIcon, PlusIcon, SearchIcon } from '../components/chat/ChatIcons';
 import TrashLidIcon from '../components/icons/TrashLidIcon';
-import { DeleteActionButton } from '../components/common/ActionButtons';  
+import { DeleteActionButton } from '../components/common/Button/ActionButtons';  
 import { MONO, SERIF, formatUpdated } from '../components/chat/ChatUtils';
 import '../styles/chat.css'; // hard animations live here
 

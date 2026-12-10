@@ -6,11 +6,11 @@ import { DeptPill } from './StorageBits';
 import { formatFileSize } from '../../../utils/formatFileSize.js';
 import { getPurgeDate } from '../../../config/storageConfig.js';
 import Badge from '../../common/Badge.jsx';
-import DataTable from '../../common/DataTable.jsx';
+import DataTable from '../../common/Table/DataTable.jsx';
 import AnimatedBin, {
   RestoreButton,
   PurgeButton,
-} from '../../common/ActionButtons.jsx';
+} from '../../common/Button/ActionButtons.jsx';
 import '../../../styles/Document.css';
 
 // Collapsed by default. Sizes measured on the 1920px frame

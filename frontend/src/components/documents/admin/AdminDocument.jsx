@@ -1,5 +1,5 @@
 import PageHero from '../../common/PageHero.jsx';
-import { IngestDocumentButton } from '../../common/ActionButtons.jsx';
+import { IngestDocumentButton } from '../../common/Button/ActionButtons.jsx';
 import DocumentContent from '../shared/DocumentContent.jsx';
 import StorageIndicator from './StorageIndicator.jsx';
 import DocumentHealthOverview from './DocumentHealthOverview.jsx';
