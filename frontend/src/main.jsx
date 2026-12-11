@@ -12,7 +12,6 @@ import { AppearanceProvider } from "./context/AppearanceContext.jsx";
 import { initAppearance } from "./appearance/appearance";
 // Variables first so base & layout can use CSS custom properties
 import "./styles/variables.css";
-import "./styles/base.css";
 import "./styles/eye-comfort.css";
 
 initAppearance();

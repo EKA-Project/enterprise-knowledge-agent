@@ -5,7 +5,7 @@ import "../styles/organization.css";
 import pageMetadata from "../config/pageMetadata";
 import PageHero from "../components/common/PageHero";
 import Button from "../components/common/Button/Button";
-import Tooltip from "../components/common/Tooltip";
+import Tooltip from "../components/common/Feedback/Tooltip";
 import useToast from "../hooks/useToast.js";
 import { ExportAuditButton } from "../components/common/Button/ActionButtons";
 import OrganizationTabs from "../components/organization/OrganizationTabs";
